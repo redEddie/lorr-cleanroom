@@ -1,0 +1,26 @@
+[
+ {
+  "problem": "problems/errors_12.json",
+  "planlog": "planlogs/errors_12.plan.json",
+  "oracle": "oracle/errors_12.out.json",
+  "sim_time": 15
+ },
+ {
+  "problem": "problems/random_32_32_20_10.json",
+  "planlog": "planlogs/random_32_32_20_10.plan.json",
+  "oracle": "oracle/random_32_32_20_10.out.json",
+  "sim_time": 200
+ },
+ {
+  "problem": "problems/warehouse_small_20.json",
+  "planlog": "planlogs/warehouse_small_20.plan.json",
+  "oracle": "oracle/warehouse_small_20.out.json",
+  "sim_time": 300
+ },
+ {
+  "problem": "problems/random_32_32_20_100.json",
+  "planlog": "planlogs/random_32_32_20_100.plan.json",
+  "oracle": "oracle/random_32_32_20_100.out.json",
+  "sim_time": 500
+ }
+]

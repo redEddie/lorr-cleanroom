@@ -1,0 +1,7 @@
+__pycache__/
+*.pyc
+.venv/
+out*.json
+!data/oracle/*.out.json
+*.svg
+.DS_Store

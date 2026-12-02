@@ -1,0 +1,150 @@
+{
+ "teamSize": 12,
+ "steps": [
+  {
+   "actions": "W,R,W,C,W,W,R,W,W,W,W,F",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    -1,
+    0
+   ]
+  },
+  {
+   "actions": "W,R,F,W,W,W,R,W,W,W,W,R",
+   "schedule": null
+  },
+  {
+   "actions": "W,W,W,W,W,W,W,W,W,F,F,F",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    -1,
+    2
+   ]
+  },
+  {
+   "actions": "F,F,W,W,W,W,W,W,W,W,W,W",
+   "schedule": [
+    3,
+    3,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "actions": "W,W,F,W,W,W,W,W,W,W,W,W",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    0,
+    -1,
+    -1
+   ]
+  },
+  {
+   "actions": "W,W,W,F,W,W,W,W,W,W,W,W",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1
+   ]
+  },
+  {
+   "actions": "W,W,W,W,F,W,W,W,W,W,W,W",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    4,
+    1,
+    -1
+   ]
+  },
+  {
+   "actions": "W,W,W,W,W,F,F,W,W,W,W,W",
+   "schedule": null
+  },
+  {
+   "actions": "W,W,W,W,W,W,W,F,W,W,W,W",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    4,
+    -1,
+    -1
+   ]
+  },
+  {
+   "actions": "W,W,W,W,W,W,W,W,W,W,W",
+   "schedule": null
+  },
+  {
+   "actions": "W,W,F,W,W,W,W,F,W,W,W,W",
+   "schedule": null
+  },
+  {
+   "actions": "W,W,W,W,W,W,W,W,W,W,W,W",
+   "schedule": [
+    -1,
+    -1,
+    -1,
+    -1,
+    -1,
+    5,
+    -1,
+    6,
+    -1,
+    4,
+    -1,
+    -1
+   ]
+  }
+ ]
+}

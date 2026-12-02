@@ -1,0 +1,125 @@
+{
+ "scheduler_cases": [
+  {
+   "problem": "problems/warehouse_small_20.json",
+   "first_call": [
+    28,
+    15,
+    24,
+    17,
+    22,
+    0,
+    23,
+    25,
+    7,
+    11,
+    19,
+    26,
+    10,
+    16,
+    6,
+    29,
+    14,
+    9,
+    8,
+    20
+   ],
+   "second_call_no_news": [
+    28,
+    15,
+    24,
+    17,
+    22,
+    0,
+    23,
+    25,
+    7,
+    11,
+    19,
+    26,
+    10,
+    16,
+    6,
+    29,
+    14,
+    9,
+    8,
+    20
+   ]
+  },
+  {
+   "problem": "problems/random_32_32_20_10.json",
+   "first_call": [
+    11,
+    9,
+    13,
+    14,
+    10,
+    3,
+    2,
+    0,
+    7,
+    1
+   ],
+   "second_call_no_news": [
+    11,
+    9,
+    13,
+    14,
+    10,
+    3,
+    2,
+    0,
+    7,
+    1
+   ]
+  },
+  {
+   "problem": "problems/errors_12.json",
+   "first_call": [
+    1,
+    2,
+    4,
+    3,
+    16,
+    5,
+    0,
+    6,
+    8,
+    7,
+    10,
+    9
+   ],
+   "second_call_no_news": [
+    1,
+    2,
+    4,
+    3,
+    16,
+    5,
+    0,
+    6,
+    8,
+    7,
+    10,
+    9
+   ]
+  }
+ ],
+ "live_runs": [
+  {
+   "problem": "problems/random_32_32_20_10.json",
+   "sim_time": 200,
+   "pass_min_finished": 10,
+   "stretch_finished": 20,
+   "default_planner_finished": 39
+  },
+  {
+   "problem": "problems/warehouse_small_20.json",
+   "sim_time": 300,
+   "pass_min_finished": 15,
+   "stretch_finished": 50,
+   "default_planner_finished": 99
+  }
+ ]
+}

@@ -1,0 +1,8 @@
+{
+    "mapFile": "maps/random-32-32-20.map",
+    "agentFile": "agents/errors_12.agents",
+    "teamSize": 12,
+    "taskFile": "tasks/errors_20.tasks",
+    "numTasksReveal": 1.5,
+    "version": "2024 LoRR"
+}

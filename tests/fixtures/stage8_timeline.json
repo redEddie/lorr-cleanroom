@@ -1,0 +1,4284 @@
+[
+ {
+  "map": "problems/maps/random-32-32-20.map",
+  "plan": "oracle/errors_12.out.json",
+  "T": 15,
+  "timesteps": [
+   0,
+   1,
+   3,
+   4,
+   9,
+   12,
+   13,
+   15
+  ],
+  "state_at": {
+   "0": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "E"
+    ],
+    [
+     0,
+     8,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "E"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "E"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     8,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     5,
+     0,
+     "E"
+    ]
+   ],
+   "1": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "S"
+    ],
+    [
+     0,
+     8,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "S"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     8,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     5,
+     1,
+     "E"
+    ]
+   ],
+   "3": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "W"
+    ],
+    [
+     0,
+     9,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "W"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     7,
+     10,
+     "E"
+    ],
+    [
+     6,
+     1,
+     "S"
+    ]
+   ],
+   "4": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "W"
+    ],
+    [
+     0,
+     9,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "W"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     7,
+     10,
+     "E"
+    ],
+    [
+     6,
+     1,
+     "S"
+    ]
+   ],
+   "9": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "W"
+    ],
+    [
+     0,
+     9,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "W"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     7,
+     10,
+     "E"
+    ],
+    [
+     6,
+     1,
+     "S"
+    ]
+   ],
+   "12": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "W"
+    ],
+    [
+     0,
+     9,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "W"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     7,
+     10,
+     "E"
+    ],
+    [
+     6,
+     1,
+     "S"
+    ]
+   ],
+   "13": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "W"
+    ],
+    [
+     0,
+     9,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "W"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     7,
+     10,
+     "E"
+    ],
+    [
+     6,
+     1,
+     "S"
+    ]
+   ],
+   "15": [
+    [
+     2,
+     1,
+     "E"
+    ],
+    [
+     2,
+     3,
+     "W"
+    ],
+    [
+     0,
+     9,
+     "E"
+    ],
+    [
+     0,
+     0,
+     "N"
+    ],
+    [
+     3,
+     31,
+     "E"
+    ],
+    [
+     8,
+     1,
+     "E"
+    ],
+    [
+     8,
+     2,
+     "W"
+    ],
+    [
+     11,
+     0,
+     "E"
+    ],
+    [
+     11,
+     1,
+     "E"
+    ],
+    [
+     7,
+     9,
+     "E"
+    ],
+    [
+     7,
+     10,
+     "E"
+    ],
+    [
+     6,
+     1,
+     "S"
+    ]
+   ]
+  },
+  "errand_status": {
+   "0/0": {
+    "0": "unassigned",
+    "1": "finished",
+    "3": "finished",
+    "4": "finished",
+    "9": "finished",
+    "12": "finished",
+    "13": "finished",
+    "15": "finished"
+   },
+   "0/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "3": "finished",
+    "4": "finished",
+    "9": "finished",
+    "12": "finished",
+    "13": "finished",
+    "15": "finished"
+   },
+   "1/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "3": "assigned",
+    "4": "assigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "2/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "3/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "4/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "assigned",
+    "12": "assigned",
+    "13": "assigned",
+    "15": "assigned"
+   },
+   "5/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "finished",
+    "13": "finished",
+    "15": "finished"
+   },
+   "6/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "finished",
+    "13": "finished",
+    "15": "finished"
+   },
+   "6/1": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "assigned",
+    "13": "finished",
+    "15": "finished"
+   },
+   "7/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "8/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "9/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "10/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "11/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "12/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "13/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "14/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "15/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "16/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "17/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "18/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "3": "unassigned",
+    "4": "unassigned",
+    "9": "unassigned",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "19/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "3": "hidden",
+    "4": "hidden",
+    "9": "hidden",
+    "12": "unassigned",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "20/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "3": "hidden",
+    "4": "hidden",
+    "9": "hidden",
+    "12": "hidden",
+    "13": "unassigned",
+    "15": "unassigned"
+   },
+   "20/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "3": "hidden",
+    "4": "hidden",
+    "9": "hidden",
+    "12": "hidden",
+    "13": "unassigned",
+    "15": "unassigned"
+   }
+  },
+  "recent_events": {
+   "0": [],
+   "1": [
+    "t=1 a9 assigned task 1",
+    "t=1 a11 assigned task 0",
+    "t=1 a11 finished errand 1 of task 0"
+   ],
+   "3": [
+    "t=1 a9 assigned task 1",
+    "t=1 a11 assigned task 0",
+    "t=1 a11 finished errand 1 of task 0",
+    "t=3 a11 finished task 0"
+   ],
+   "4": [
+    "t=1 a9 assigned task 1",
+    "t=1 a11 assigned task 0",
+    "t=1 a11 finished errand 1 of task 0",
+    "t=3 a11 finished task 0"
+   ],
+   "9": [
+    "t=1 a11 assigned task 0",
+    "t=1 a11 finished errand 1 of task 0",
+    "t=3 a11 finished task 0",
+    "t=7 a9 assigned task 4",
+    "t=7 a10 assigned task 1"
+   ],
+   "12": [
+    "t=7 a10 assigned task 1",
+    "t=12 a5 assigned task 5",
+    "t=12 a7 assigned task 6",
+    "t=12 a7 finished errand 1 of task 6",
+    "t=12 a5 finished task 5"
+   ],
+   "13": [
+    "t=12 a5 assigned task 5",
+    "t=12 a7 assigned task 6",
+    "t=12 a7 finished errand 1 of task 6",
+    "t=12 a5 finished task 5",
+    "t=13 a7 finished task 6"
+   ],
+   "15": [
+    "t=12 a5 assigned task 5",
+    "t=12 a7 assigned task 6",
+    "t=12 a7 finished errand 1 of task 6",
+    "t=12 a5 finished task 5",
+    "t=13 a7 finished task 6"
+   ]
+  },
+  "counters": {
+   "0": {
+    "assigned": 0,
+    "errands": 0,
+    "finished": 0
+   },
+   "1": {
+    "assigned": 2,
+    "errands": 1,
+    "finished": 0
+   },
+   "3": {
+    "assigned": 2,
+    "errands": 2,
+    "finished": 1
+   },
+   "4": {
+    "assigned": 2,
+    "errands": 2,
+    "finished": 1
+   },
+   "9": {
+    "assigned": 4,
+    "errands": 2,
+    "finished": 1
+   },
+   "12": {
+    "assigned": 6,
+    "errands": 4,
+    "finished": 2
+   },
+   "13": {
+    "assigned": 6,
+    "errands": 5,
+    "finished": 3
+   },
+   "15": {
+    "assigned": 6,
+    "errands": 5,
+    "finished": 3
+   }
+  },
+  "productivity": {
+   "instant": [
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    3,
+    3
+   ],
+   "throughput": [
+    0.0,
+    0.0,
+    0.0,
+    0.3333,
+    0.25,
+    0.2,
+    0.1667,
+    0.1429,
+    0.125,
+    0.1111,
+    0.1,
+    0.0909,
+    0.1667,
+    0.2308,
+    0.2143,
+    0.2
+   ]
+  },
+  "error_list": [
+   "a1, a0, v=(2,2), t=4",
+   "a2, unallowed move, t=5",
+   "a3, unallowed move, t=6",
+   "a4, unallowed move, t=7",
+   "a6, a5, e=((8,2),(8,1)), t=8",
+   "a8, a7, v=(11,1), t=9",
+   "incorrect vector size, t=10",
+   "a2, unallowed move, t=11",
+   "task 2: task is already opened by the second agent, t=4",
+   "task 3: task is already assigned by the second agent at the same time, t=5",
+   "task 0: task already finished, t=6",
+   "task -1: Invalid schedule size, t=7"
+  ]
+ },
+ {
+  "map": "problems/maps/random-32-32-20.map",
+  "plan": "oracle/random_32_32_20_10.out.json",
+  "T": 200,
+  "timesteps": [
+   0,
+   1,
+   25,
+   100,
+   200
+  ],
+  "state_at": {
+   "0": [
+    [
+     11,
+     8,
+     "E"
+    ],
+    [
+     19,
+     28,
+     "E"
+    ],
+    [
+     27,
+     22,
+     "E"
+    ],
+    [
+     16,
+     27,
+     "E"
+    ],
+    [
+     20,
+     31,
+     "E"
+    ],
+    [
+     5,
+     24,
+     "E"
+    ],
+    [
+     29,
+     20,
+     "E"
+    ],
+    [
+     20,
+     18,
+     "E"
+    ],
+    [
+     1,
+     5,
+     "E"
+    ],
+    [
+     5,
+     4,
+     "E"
+    ]
+   ],
+   "1": [
+    [
+     11,
+     9,
+     "E"
+    ],
+    [
+     19,
+     28,
+     "N"
+    ],
+    [
+     27,
+     23,
+     "E"
+    ],
+    [
+     16,
+     27,
+     "N"
+    ],
+    [
+     20,
+     31,
+     "S"
+    ],
+    [
+     5,
+     24,
+     "S"
+    ],
+    [
+     29,
+     20,
+     "N"
+    ],
+    [
+     20,
+     18,
+     "S"
+    ],
+    [
+     1,
+     5,
+     "S"
+    ],
+    [
+     5,
+     5,
+     "E"
+    ]
+   ],
+   "25": [
+    [
+     20,
+     16,
+     "W"
+    ],
+    [
+     11,
+     25,
+     "W"
+    ],
+    [
+     21,
+     30,
+     "N"
+    ],
+    [
+     16,
+     21,
+     "S"
+    ],
+    [
+     19,
+     30,
+     "N"
+    ],
+    [
+     10,
+     25,
+     "S"
+    ],
+    [
+     27,
+     19,
+     "E"
+    ],
+    [
+     7,
+     18,
+     "E"
+    ],
+    [
+     7,
+     20,
+     "E"
+    ],
+    [
+     10,
+     16,
+     "E"
+    ]
+   ],
+   "100": [
+    [
+     22,
+     20,
+     "N"
+    ],
+    [
+     4,
+     3,
+     "N"
+    ],
+    [
+     8,
+     15,
+     "E"
+    ],
+    [
+     27,
+     16,
+     "E"
+    ],
+    [
+     20,
+     11,
+     "E"
+    ],
+    [
+     11,
+     5,
+     "S"
+    ],
+    [
+     11,
+     15,
+     "N"
+    ],
+    [
+     25,
+     2,
+     "N"
+    ],
+    [
+     8,
+     29,
+     "S"
+    ],
+    [
+     22,
+     23,
+     "E"
+    ]
+   ],
+   "200": [
+    [
+     10,
+     21,
+     "E"
+    ],
+    [
+     26,
+     19,
+     "S"
+    ],
+    [
+     18,
+     6,
+     "N"
+    ],
+    [
+     26,
+     18,
+     "S"
+    ],
+    [
+     18,
+     13,
+     "W"
+    ],
+    [
+     4,
+     20,
+     "S"
+    ],
+    [
+     11,
+     7,
+     "N"
+    ],
+    [
+     24,
+     18,
+     "S"
+    ],
+    [
+     2,
+     7,
+     "W"
+    ],
+    [
+     11,
+     14,
+     "W"
+    ]
+   ]
+  },
+  "errand_status": {
+   "0/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "0/1": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "1/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "1/1": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "2/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "2/1": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "3/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "3/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "4/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "4/1": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "5/0": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "unassigned",
+    "200": "unassigned"
+   },
+   "5/1": {
+    "0": "unassigned",
+    "1": "unassigned",
+    "25": "unassigned",
+    "100": "unassigned",
+    "200": "unassigned"
+   },
+   "6/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "6/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "7/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "7/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "8/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "8/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "9/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "9/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "10/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "10/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "11/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "11/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "12/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "12/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "13/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "finished",
+    "100": "finished",
+    "200": "finished"
+   },
+   "13/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "14/0": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "14/1": {
+    "0": "unassigned",
+    "1": "assigned",
+    "25": "assigned",
+    "100": "finished",
+    "200": "finished"
+   },
+   "15/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "15/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "16/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "16/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "17/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "17/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "18/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "18/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "19/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "19/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "20/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "20/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "21/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "finished"
+   },
+   "21/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "assigned"
+   },
+   "22/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "22/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "23/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "23/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "24/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "24/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "25/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "finished",
+    "200": "finished"
+   },
+   "25/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "26/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "26/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "27/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "27/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "28/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "28/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "29/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "29/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "30/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "finished"
+   },
+   "30/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "finished"
+   },
+   "31/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "finished"
+   },
+   "31/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "finished"
+   },
+   "32/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "unassigned"
+   },
+   "32/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "unassigned",
+    "200": "unassigned"
+   },
+   "33/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "33/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "assigned",
+    "200": "finished"
+   },
+   "34/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "34/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "35/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "35/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "36/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "36/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "37/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "37/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "38/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "38/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "finished"
+   },
+   "39/0": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "unassigned"
+   },
+   "39/1": {
+    "0": "hidden",
+    "1": "hidden",
+    "25": "hidden",
+    "100": "hidden",
+    "200": "unassigned"
+   }
+  },
+  "recent_events": {
+   "0": [],
+   "1": [
+    "t=1 a5 assigned task 3",
+    "t=1 a6 assigned task 13",
+    "t=1 a7 assigned task 11",
+    "t=1 a8 assigned task 14",
+    "t=1 a9 assigned task 7"
+   ],
+   "25": [
+    "t=12 a3 finished errand 1 of task 6",
+    "t=14 a1 finished errand 1 of task 8",
+    "t=14 a6 finished errand 1 of task 13",
+    "t=15 a5 finished errand 1 of task 3",
+    "t=23 a0 finished errand 1 of task 12"
+   ],
+   "100": [
+    "t=96 a1 finished task 17",
+    "t=97 a1 assigned task 24",
+    "t=97 a5 finished task 20",
+    "t=98 a5 assigned task 33",
+    "t=99 a7 finished errand 1 of task 1"
+   ],
+   "200": [
+    "t=198 a5 finished task 34",
+    "t=199 a5 assigned task 51",
+    "t=199 a2 finished task 42",
+    "t=200 a2 assigned task 50",
+    "t=200 a6 finished task 45"
+   ]
+  },
+  "counters": {
+   "0": {
+    "assigned": 0,
+    "errands": 0,
+    "finished": 0
+   },
+   "1": {
+    "assigned": 10,
+    "errands": 0,
+    "finished": 0
+   },
+   "25": {
+    "assigned": 10,
+    "errands": 9,
+    "finished": 0
+   },
+   "100": {
+    "assigned": 29,
+    "errands": 42,
+    "finished": 19
+   },
+   "200": {
+    "assigned": 48,
+    "errands": 85,
+    "finished": 39
+   }
+  },
+  "productivity": {
+   "instant": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    2,
+    2,
+    3,
+    3,
+    4,
+    4,
+    5,
+    6,
+    6,
+    6,
+    6,
+    6,
+    7,
+    7,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    9,
+    9,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    10,
+    11,
+    11,
+    11,
+    11,
+    12,
+    12,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    13,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    15,
+    16,
+    17,
+    18,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    19,
+    20,
+    20,
+    20,
+    20,
+    21,
+    21,
+    21,
+    21,
+    21,
+    22,
+    22,
+    22,
+    22,
+    22,
+    22,
+    23,
+    23,
+    23,
+    23,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    24,
+    25,
+    25,
+    25,
+    25,
+    25,
+    26,
+    28,
+    28,
+    28,
+    28,
+    28,
+    28,
+    29,
+    30,
+    30,
+    31,
+    31,
+    31,
+    31,
+    31,
+    31,
+    31,
+    32,
+    32,
+    32,
+    32,
+    32,
+    34,
+    34,
+    34,
+    34,
+    34,
+    34,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    36,
+    37,
+    38,
+    39
+   ],
+   "throughput": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0345,
+    0.0333,
+    0.0323,
+    0.0312,
+    0.0606,
+    0.0588,
+    0.0857,
+    0.0833,
+    0.1081,
+    0.1053,
+    0.1282,
+    0.15,
+    0.1463,
+    0.1429,
+    0.1395,
+    0.1364,
+    0.1556,
+    0.1522,
+    0.1489,
+    0.1458,
+    0.1429,
+    0.16,
+    0.1569,
+    0.1538,
+    0.1698,
+    0.1667,
+    0.1818,
+    0.1786,
+    0.1754,
+    0.1724,
+    0.1695,
+    0.1667,
+    0.1639,
+    0.1613,
+    0.1587,
+    0.1562,
+    0.1538,
+    0.1515,
+    0.1493,
+    0.1618,
+    0.1594,
+    0.1571,
+    0.1549,
+    0.1667,
+    0.1644,
+    0.1757,
+    0.1733,
+    0.1711,
+    0.1688,
+    0.1667,
+    0.1646,
+    0.1625,
+    0.1605,
+    0.1585,
+    0.1566,
+    0.1786,
+    0.1765,
+    0.1744,
+    0.1724,
+    0.1705,
+    0.1685,
+    0.1667,
+    0.1648,
+    0.163,
+    0.1613,
+    0.1702,
+    0.1789,
+    0.1875,
+    0.1959,
+    0.1939,
+    0.1919,
+    0.19,
+    0.1881,
+    0.1863,
+    0.1845,
+    0.1827,
+    0.181,
+    0.1792,
+    0.1776,
+    0.1759,
+    0.1743,
+    0.1727,
+    0.1712,
+    0.1696,
+    0.1681,
+    0.1754,
+    0.1739,
+    0.1724,
+    0.1709,
+    0.178,
+    0.1765,
+    0.175,
+    0.1736,
+    0.1721,
+    0.1789,
+    0.1774,
+    0.176,
+    0.1746,
+    0.1732,
+    0.1719,
+    0.1783,
+    0.1769,
+    0.1756,
+    0.1742,
+    0.1805,
+    0.1791,
+    0.1778,
+    0.1765,
+    0.1752,
+    0.1739,
+    0.1727,
+    0.1714,
+    0.1773,
+    0.1761,
+    0.1748,
+    0.1736,
+    0.1724,
+    0.1781,
+    0.1905,
+    0.1892,
+    0.1879,
+    0.1867,
+    0.1854,
+    0.1842,
+    0.1895,
+    0.1948,
+    0.1935,
+    0.1987,
+    0.1975,
+    0.1962,
+    0.195,
+    0.1938,
+    0.1925,
+    0.1914,
+    0.1963,
+    0.1951,
+    0.1939,
+    0.1928,
+    0.1916,
+    0.2024,
+    0.2012,
+    0.2,
+    0.1988,
+    0.1977,
+    0.1965,
+    0.2069,
+    0.2057,
+    0.2045,
+    0.2034,
+    0.2022,
+    0.2011,
+    0.2,
+    0.1989,
+    0.1978,
+    0.1967,
+    0.1957,
+    0.1946,
+    0.1935,
+    0.1925,
+    0.1915,
+    0.1905,
+    0.1895,
+    0.1885,
+    0.1875,
+    0.1865,
+    0.1856,
+    0.1846,
+    0.1837,
+    0.1827,
+    0.1869,
+    0.191,
+    0.195
+   ]
+  },
+  "error_list": []
+ },
+ {
+  "map": "problems/maps/warehouse_small.map",
+  "plan": "oracle/warehouse_small_20.out.json",
+  "T": 300,
+  "timesteps": [
+   0,
+   5,
+   150,
+   300
+  ],
+  "state_at": {
+   "0": [
+    [
+     24,
+     27,
+     "E"
+    ],
+    [
+     30,
+     5,
+     "E"
+    ],
+    [
+     0,
+     44,
+     "E"
+    ],
+    [
+     30,
+     17,
+     "E"
+    ],
+    [
+     10,
+     35,
+     "E"
+    ],
+    [
+     31,
+     9,
+     "E"
+    ],
+    [
+     31,
+     38,
+     "E"
+    ],
+    [
+     14,
+     31,
+     "E"
+    ],
+    [
+     20,
+     5,
+     "E"
+    ],
+    [
+     28,
+     16,
+     "E"
+    ],
+    [
+     27,
+     52,
+     "E"
+    ],
+    [
+     22,
+     16,
+     "E"
+    ],
+    [
+     17,
+     3,
+     "E"
+    ],
+    [
+     26,
+     41,
+     "E"
+    ],
+    [
+     16,
+     30,
+     "E"
+    ],
+    [
+     25,
+     13,
+     "E"
+    ],
+    [
+     16,
+     14,
+     "E"
+    ],
+    [
+     16,
+     4,
+     "E"
+    ],
+    [
+     7,
+     18,
+     "E"
+    ],
+    [
+     22,
+     8,
+     "E"
+    ]
+   ],
+   "5": [
+    [
+     25,
+     28,
+     "S"
+    ],
+    [
+     29,
+     7,
+     "E"
+    ],
+    [
+     4,
+     44,
+     "S"
+    ],
+    [
+     28,
+     19,
+     "N"
+    ],
+    [
+     10,
+     32,
+     "W"
+    ],
+    [
+     30,
+     11,
+     "E"
+    ],
+    [
+     28,
+     38,
+     "W"
+    ],
+    [
+     13,
+     29,
+     "W"
+    ],
+    [
+     18,
+     6,
+     "E"
+    ],
+    [
+     27,
+     15,
+     "N"
+    ],
+    [
+     24,
+     53,
+     "N"
+    ],
+    [
+     21,
+     15,
+     "N"
+    ],
+    [
+     16,
+     5,
+     "E"
+    ],
+    [
+     26,
+     38,
+     "W"
+    ],
+    [
+     16,
+     35,
+     "E"
+    ],
+    [
+     25,
+     18,
+     "E"
+    ],
+    [
+     16,
+     19,
+     "E"
+    ],
+    [
+     16,
+     9,
+     "E"
+    ],
+    [
+     10,
+     19,
+     "S"
+    ],
+    [
+     22,
+     13,
+     "E"
+    ]
+   ],
+   "150": [
+    [
+     23,
+     3,
+     "E"
+    ],
+    [
+     29,
+     24,
+     "W"
+    ],
+    [
+     17,
+     52,
+     "S"
+    ],
+    [
+     10,
+     35,
+     "S"
+    ],
+    [
+     31,
+     12,
+     "N"
+    ],
+    [
+     22,
+     17,
+     "N"
+    ],
+    [
+     4,
+     28,
+     "W"
+    ],
+    [
+     10,
+     33,
+     "E"
+    ],
+    [
+     26,
+     31,
+     "W"
+    ],
+    [
+     26,
+     12,
+     "W"
+    ],
+    [
+     19,
+     30,
+     "E"
+    ],
+    [
+     6,
+     28,
+     "W"
+    ],
+    [
+     19,
+     19,
+     "E"
+    ],
+    [
+     19,
+     34,
+     "E"
+    ],
+    [
+     13,
+     45,
+     "W"
+    ],
+    [
+     20,
+     52,
+     "E"
+    ],
+    [
+     31,
+     44,
+     "S"
+    ],
+    [
+     27,
+     55,
+     "S"
+    ],
+    [
+     13,
+     29,
+     "W"
+    ],
+    [
+     13,
+     37,
+     "W"
+    ]
+   ],
+   "300": [
+    [
+     24,
+     11,
+     "W"
+    ],
+    [
+     19,
+     35,
+     "N"
+    ],
+    [
+     19,
+     43,
+     "W"
+    ],
+    [
+     6,
+     3,
+     "S"
+    ],
+    [
+     12,
+     19,
+     "N"
+    ],
+    [
+     26,
+     21,
+     "S"
+    ],
+    [
+     15,
+     15,
+     "N"
+    ],
+    [
+     16,
+     1,
+     "W"
+    ],
+    [
+     28,
+     17,
+     "S"
+    ],
+    [
+     3,
+     17,
+     "S"
+    ],
+    [
+     11,
+     23,
+     "N"
+    ],
+    [
+     13,
+     27,
+     "E"
+    ],
+    [
+     16,
+     43,
+     "W"
+    ],
+    [
+     15,
+     31,
+     "S"
+    ],
+    [
+     3,
+     27,
+     "W"
+    ],
+    [
+     14,
+     11,
+     "N"
+    ],
+    [
+     29,
+     51,
+     "E"
+    ],
+    [
+     19,
+     27,
+     "S"
+    ],
+    [
+     1,
+     19,
+     "N"
+    ],
+    [
+     13,
+     14,
+     "W"
+    ]
+   ]
+  },
+  "errand_status": {
+   "0/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "0/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "1/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "unassigned",
+    "300": "unassigned"
+   },
+   "1/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "unassigned",
+    "300": "unassigned"
+   },
+   "2/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "unassigned",
+    "300": "unassigned"
+   },
+   "2/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "unassigned",
+    "300": "unassigned"
+   },
+   "3/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "3/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "4/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "4/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "5/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "5/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "6/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "6/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "7/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "7/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "8/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "8/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "9/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "9/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "10/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "10/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "11/0": {
+    "0": "unassigned",
+    "5": "finished",
+    "150": "finished",
+    "300": "finished"
+   },
+   "11/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "12/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "12/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "assigned",
+    "300": "finished"
+   },
+   "13/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "unassigned",
+    "300": "unassigned"
+   },
+   "13/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "unassigned",
+    "300": "unassigned"
+   },
+   "14/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "14/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "15/0": {
+    "0": "unassigned",
+    "5": "finished",
+    "150": "finished",
+    "300": "finished"
+   },
+   "15/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "16/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "16/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "17/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "17/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "18/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "18/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "19/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "19/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "20/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "20/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "21/0": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "21/1": {
+    "0": "unassigned",
+    "5": "unassigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "22/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "22/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "23/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "23/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "24/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "24/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "25/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "25/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "26/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "26/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "27/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "27/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "28/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "28/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "29/0": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "29/1": {
+    "0": "unassigned",
+    "5": "assigned",
+    "150": "finished",
+    "300": "finished"
+   },
+   "30/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "30/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "assigned",
+    "300": "finished"
+   },
+   "31/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "31/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "32/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "32/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "33/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "33/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "assigned",
+    "300": "finished"
+   },
+   "34/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "unassigned",
+    "300": "finished"
+   },
+   "34/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "unassigned",
+    "300": "assigned"
+   },
+   "35/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "35/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "assigned",
+    "300": "finished"
+   },
+   "36/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "36/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "37/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "37/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "38/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "38/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "39/0": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   },
+   "39/1": {
+    "0": "hidden",
+    "5": "hidden",
+    "150": "finished",
+    "300": "finished"
+   }
+  },
+  "recent_events": {
+   "0": [],
+   "5": [
+    "t=1 a17 assigned task 17",
+    "t=1 a18 assigned task 26",
+    "t=1 a19 assigned task 15",
+    "t=4 a0 finished errand 1 of task 11",
+    "t=5 a19 finished errand 1 of task 15"
+   ],
+   "150": [
+    "t=149 a4 assigned task 66",
+    "t=149 a5 finished errand 1 of task 73",
+    "t=149 a17 finished task 47",
+    "t=150 a17 assigned task 77",
+    "t=150 a16 finished task 56"
+   ],
+   "300": [
+    "t=296 a2 assigned task 125",
+    "t=299 a0 finished task 117",
+    "t=300 a0 assigned task 128",
+    "t=300 a7 finished errand 1 of task 116",
+    "t=300 a18 finished errand 1 of task 108"
+   ]
+  },
+  "counters": {
+   "0": {
+    "assigned": 0,
+    "errands": 0,
+    "finished": 0
+   },
+   "5": {
+    "assigned": 20,
+    "errands": 2,
+    "finished": 0
+   },
+   "150": {
+    "assigned": 68,
+    "errands": 112,
+    "finished": 49
+   },
+   "300": {
+    "assigned": 119,
+    "errands": 212,
+    "finished": 99
+   }
+  },
+  "productivity": {
+   "instant": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    2,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    2,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    1,
+    2,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    1,
+    0,
+    3,
+    1,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    2,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    2,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    0,
+    0,
+    1,
+    0,
+    1,
+    1,
+    0,
+    0,
+    0,
+    1,
+    0
+   ],
+   "cumulative": [
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    0,
+    1,
+    1,
+    1,
+    1,
+    1,
+    2,
+    3,
+    4,
+    4,
+    5,
+    7,
+    7,
+    7,
+    8,
+    8,
+    8,
+    8,
+    8,
+    8,
+    9,
+    9,
+    9,
+    9,
+    10,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    12,
+    13,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    14,
+    15,
+    15,
+    17,
+    17,
+    18,
+    18,
+    19,
+    20,
+    20,
+    20,
+    21,
+    22,
+    22,
+    22,
+    23,
+    23,
+    23,
+    23,
+    23,
+    24,
+    25,
+    26,
+    26,
+    27,
+    27,
+    27,
+    27,
+    27,
+    27,
+    28,
+    28,
+    28,
+    29,
+    29,
+    29,
+    29,
+    30,
+    30,
+    31,
+    32,
+    32,
+    32,
+    33,
+    33,
+    33,
+    33,
+    34,
+    35,
+    35,
+    35,
+    35,
+    37,
+    37,
+    38,
+    38,
+    38,
+    38,
+    39,
+    39,
+    39,
+    39,
+    40,
+    40,
+    40,
+    40,
+    41,
+    42,
+    42,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    43,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    44,
+    45,
+    45,
+    46,
+    47,
+    48,
+    49,
+    49,
+    49,
+    49,
+    50,
+    50,
+    51,
+    53,
+    54,
+    54,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    56,
+    57,
+    59,
+    59,
+    59,
+    60,
+    60,
+    60,
+    60,
+    61,
+    61,
+    61,
+    62,
+    62,
+    62,
+    62,
+    62,
+    62,
+    62,
+    62,
+    63,
+    63,
+    64,
+    66,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    67,
+    68,
+    68,
+    68,
+    68,
+    69,
+    69,
+    69,
+    69,
+    69,
+    69,
+    70,
+    70,
+    70,
+    70,
+    70,
+    71,
+    71,
+    71,
+    71,
+    72,
+    73,
+    74,
+    74,
+    74,
+    75,
+    75,
+    75,
+    76,
+    76,
+    79,
+    80,
+    80,
+    80,
+    81,
+    81,
+    81,
+    81,
+    81,
+    81,
+    81,
+    82,
+    84,
+    84,
+    85,
+    85,
+    85,
+    85,
+    85,
+    87,
+    87,
+    88,
+    89,
+    89,
+    89,
+    89,
+    89,
+    89,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    90,
+    91,
+    91,
+    91,
+    91,
+    92,
+    92,
+    92,
+    92,
+    93,
+    93,
+    93,
+    93,
+    93,
+    93,
+    93,
+    93,
+    93,
+    93,
+    94,
+    95,
+    95,
+    95,
+    96,
+    96,
+    97,
+    98,
+    98,
+    98,
+    98,
+    99,
+    99
+   ],
+   "throughput": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0526,
+    0.05,
+    0.0476,
+    0.0455,
+    0.0435,
+    0.0833,
+    0.12,
+    0.1538,
+    0.1481,
+    0.1786,
+    0.2414,
+    0.2333,
+    0.2258,
+    0.25,
+    0.2424,
+    0.2353,
+    0.2286,
+    0.2222,
+    0.2162,
+    0.2368,
+    0.2308,
+    0.225,
+    0.2195,
+    0.2381,
+    0.2791,
+    0.2727,
+    0.2667,
+    0.2609,
+    0.2553,
+    0.25,
+    0.2449,
+    0.24,
+    0.2353,
+    0.25,
+    0.2642,
+    0.2593,
+    0.2545,
+    0.25,
+    0.2456,
+    0.2414,
+    0.2373,
+    0.25,
+    0.2459,
+    0.2742,
+    0.2698,
+    0.2812,
+    0.2769,
+    0.2879,
+    0.2985,
+    0.2941,
+    0.2899,
+    0.3,
+    0.3099,
+    0.3056,
+    0.3014,
+    0.3108,
+    0.3067,
+    0.3026,
+    0.2987,
+    0.2949,
+    0.3038,
+    0.3125,
+    0.321,
+    0.3171,
+    0.3253,
+    0.3214,
+    0.3176,
+    0.314,
+    0.3103,
+    0.3068,
+    0.3146,
+    0.3111,
+    0.3077,
+    0.3152,
+    0.3118,
+    0.3085,
+    0.3053,
+    0.3125,
+    0.3093,
+    0.3163,
+    0.3232,
+    0.32,
+    0.3168,
+    0.3235,
+    0.3204,
+    0.3173,
+    0.3143,
+    0.3208,
+    0.3271,
+    0.3241,
+    0.3211,
+    0.3182,
+    0.3333,
+    0.3304,
+    0.3363,
+    0.3333,
+    0.3304,
+    0.3276,
+    0.3333,
+    0.3305,
+    0.3277,
+    0.325,
+    0.3306,
+    0.3279,
+    0.3252,
+    0.3226,
+    0.328,
+    0.3333,
+    0.3307,
+    0.3359,
+    0.3333,
+    0.3308,
+    0.3282,
+    0.3258,
+    0.3233,
+    0.3209,
+    0.3259,
+    0.3235,
+    0.3212,
+    0.3188,
+    0.3165,
+    0.3143,
+    0.3121,
+    0.3099,
+    0.3077,
+    0.3056,
+    0.3103,
+    0.3082,
+    0.3129,
+    0.3176,
+    0.3221,
+    0.3267,
+    0.3245,
+    0.3224,
+    0.3203,
+    0.3247,
+    0.3226,
+    0.3269,
+    0.3376,
+    0.3418,
+    0.3396,
+    0.35,
+    0.3478,
+    0.3457,
+    0.3436,
+    0.3415,
+    0.3394,
+    0.3373,
+    0.3353,
+    0.3333,
+    0.3314,
+    0.3294,
+    0.3275,
+    0.3256,
+    0.3295,
+    0.3391,
+    0.3371,
+    0.3352,
+    0.339,
+    0.3371,
+    0.3352,
+    0.3333,
+    0.337,
+    0.3352,
+    0.3333,
+    0.337,
+    0.3351,
+    0.3333,
+    0.3316,
+    0.3298,
+    0.328,
+    0.3263,
+    0.3246,
+    0.3281,
+    0.3264,
+    0.3299,
+    0.3385,
+    0.3418,
+    0.3401,
+    0.3384,
+    0.3367,
+    0.335,
+    0.3333,
+    0.3317,
+    0.33,
+    0.3333,
+    0.3317,
+    0.3301,
+    0.3285,
+    0.3317,
+    0.3301,
+    0.3286,
+    0.327,
+    0.3255,
+    0.3239,
+    0.3271,
+    0.3256,
+    0.3241,
+    0.3226,
+    0.3211,
+    0.3242,
+    0.3227,
+    0.3213,
+    0.3198,
+    0.3229,
+    0.3259,
+    0.3289,
+    0.3274,
+    0.326,
+    0.3289,
+    0.3275,
+    0.3261,
+    0.329,
+    0.3276,
+    0.3391,
+    0.3419,
+    0.3404,
+    0.339,
+    0.3418,
+    0.3403,
+    0.3389,
+    0.3375,
+    0.3361,
+    0.3347,
+    0.3333,
+    0.3361,
+    0.3429,
+    0.3415,
+    0.3441,
+    0.3427,
+    0.3414,
+    0.34,
+    0.3386,
+    0.3452,
+    0.3439,
+    0.3465,
+    0.349,
+    0.3477,
+    0.3463,
+    0.345,
+    0.3436,
+    0.3423,
+    0.3448,
+    0.3435,
+    0.3422,
+    0.3409,
+    0.3396,
+    0.3383,
+    0.3371,
+    0.3358,
+    0.3346,
+    0.337,
+    0.3358,
+    0.3346,
+    0.3333,
+    0.3358,
+    0.3345,
+    0.3333,
+    0.3321,
+    0.3345,
+    0.3333,
+    0.3321,
+    0.331,
+    0.3298,
+    0.3286,
+    0.3275,
+    0.3263,
+    0.3252,
+    0.324,
+    0.3264,
+    0.3287,
+    0.3276,
+    0.3265,
+    0.3288,
+    0.3276,
+    0.3299,
+    0.3322,
+    0.3311,
+    0.33,
+    0.3289,
+    0.3311,
+    0.33
+   ]
+  },
+  "error_list": []
+ }
+]
