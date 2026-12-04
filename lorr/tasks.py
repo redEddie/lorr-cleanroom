@@ -39,7 +39,23 @@ class TaskManager:
         raise NotImplementedError
 
     def set_assignment(self, proposal, t):
-        """제안된 배정을 기록·검증·적용한다. 적용되면 True."""
+        """제안된 배정을 기록·검증·적용한다. 적용되면 True. (spec §3, 아래 네 메서드를 차례로 부름)"""
+        raise NotImplementedError
+
+    def record_proposal(self, proposal, t):
+        """§3-1 planner_schedule에 제안 이력을 남긴다. 검증과 상관없이 항상 실행."""
+        raise NotImplementedError
+
+    def find_schedule_error(self, proposal, t):
+        """§3-2 첫 오류 [task_id, agent1, agent2, t+1, 설명] 또는 None. 아무 속성도 바꾸지 않는다."""
+        raise NotImplementedError
+
+    def apply_assignment(self, proposal):
+        """§3-3 current와 Task.agent_assigned를 바꾼다. 검증을 통과한 제안에만 호출."""
+        raise NotImplementedError
+
+    def record_actual(self, t):
+        """§3-4 actual_schedule에 current 기준 이력을 남긴다. 검증을 통과한 스텝에만 호출."""
         raise NotImplementedError
 
     def check_finished(self, locs, t):
