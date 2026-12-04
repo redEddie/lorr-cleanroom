@@ -113,8 +113,10 @@ plannerSchedule 로봇 11: "1:0,3:2,4:-1"  ← 제안은 오류와 상관없이 
 
 ## 채점 (`tests/fixtures/stage5_tasks.json`)
 
-`errors_12`와 `warehouse_small_20`에 대해, 채점기가 매 스텝의 `(t, locs, proposal)`을 차례로 `update`에 넣습니다. 그런 다음 아래 항목을 비교합니다.
-- 초기 공개
-- 중간 스냅샷 (완료 수, 현재 배정, 풀 id, new_tasks, new_freeagents)
-- 최종 events, schedule_errors, actual_schedule, planner_schedule, num_finished
-- all_tasks (id, 공개 시각, 위치, 완료 시각)
+`python tests/grade.py 5`는 세 묶음으로 채점합니다. 메서드마다 따로 채점하므로, 하나씩 구현하면서 통과 항목이 늘어나는 것을 볼 수 있습니다.
+
+1. **단위 시나리오 (19개)**: `[Task]`, `[생성자]`, `[reveal]`, `[check_finished]`, `[set_assignment]`, `[update]`. 작은 작업 정의 5개(`UNIT_DEFS`)로 규칙 하나씩을 확인합니다. `check_finished`와 `set_assignment` 시나리오는 `ongoing`과 `current`를 채점기가 직접 채우므로 `reveal` 없이도 채점됩니다. 시나리오 코드가 짧으니 실패하면 `grade.py`에서 해당 함수를 읽어 보세요.
+2. **trace 대조 (`errors_12` 15스텝, `warehouse_small_20` 300스텝)**: 채점기가 매 스텝 `set_assignment` → `check_finished` → `reveal`을 하나씩 부르고, 각 호출 직후의 상태를 원본 기준값과 비교합니다. 비교는 네 갈래(배정 검증·적용, 이력 기록, errand 진행, 작업 공개)로 나뉘고, 갈래마다 **처음 어긋난 스텝과 값**을 알려 줍니다. `GOAL/--` 줄의 "가장 먼저 어긋난 곳"부터 고치세요.
+3. **최종 결과**: `all_tasks`와, `update()`로 같은 trace를 돌렸을 때의 events, schedule_errors, actual/planner_schedule, num_finished.
+
+`-v`를 붙이면 실패한 스텝의 입력(제안, 로봇 위치)과 기대값·받은 값을 함께 보여 줍니다.

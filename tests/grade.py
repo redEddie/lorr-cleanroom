@@ -233,41 +233,398 @@ def stage4():
 
 
 # --------------------------------------------------------------------------- stage 5
+# 단위 시나리오에서 쓰는 작은 작업 정의. 손으로 따라가기 쉽도록 errors_20.tasks에서 골랐습니다.
+#   정의 0: [161, 193]  errand 2개
+#   정의 1: [1]
+#   정의 2: [3]
+#   정의 3: [257]
+#   정의 4: [352, 352]  같은 칸 두 번
+UNIT_DEFS = [[161, 193], [1], [3], [257], [352, 352]]
+ERR_SIZE = 'Invalid schedule size'
+ERR_DONE = 'task already finished'
+ERR_SAME = 'task is already assigned by the second agent at the same time'
+ERR_OPEN = 'task is already opened by the second agent'
+
+
+def expect(*pairs):
+    """(이름, 기대값, 받은값) 묶음을 차례로 비교해 첫 차이를 알려 준다."""
+    for label, exp, got in pairs:
+        d = first_diff(normalize(exp), normalize(got), label)
+        if d:
+            return False, d
+    return True, ''
+
+
+def seeded(n, ids=(0, 1, 2, 3, 4)):
+    """reveal 없이 ongoing을 직접 채운 TaskManager. 다른 메서드를 reveal과 따로 채점하려고 씁니다."""
+    from lorr.tasks import TaskManager, Task
+    tm = TaskManager(UNIT_DEFS, n, 10)
+    for i in ids:
+        tk = Task(i, UNIT_DEFS[i], 0)
+        tm.ongoing[i] = tk
+        tm.all_tasks.append(tk)
+    return tm
+
+
+def hist(tm):
+    return [[list(e) for e in s] for s in tm.planner_schedule], [[list(e) for e in s] for s in tm.actual_schedule]
+
+
+def stage5_units(r):
+    from lorr.tasks import TaskManager, Task
+
+    # ---- 5-1 Task
+    def task_basic():
+        tk = Task(0, [161, 193], 0)
+        a = (tk.next_loc(), tk.finished())
+        tk.idx_next_loc = 1
+        b = (tk.next_loc(), tk.finished())
+        tk.idx_next_loc = 2
+        return expect(('처음 (next_loc, finished)', [161, False], a),
+                      ('errand 1개 완료 뒤', [193, False], b),
+                      ('errand 2개 완료 뒤 finished()', True, tk.finished()))
+    r.run('[Task] next_loc·finished', task_basic)
+
+    # ---- 5-2 생성자·reveal
+    def init_values():
+        tm = TaskManager(UNIT_DEFS, 4, 1.5)
+        tm3 = TaskManager(UNIT_DEFS, 3, 1.5)
+        return expect(('pool_size (1.5×4)', 6, tm.pool_size),
+                      ('pool_size (1.5×3=4.5 → int)', 4, tm3.pool_size),
+                      ('current', [-1] * 4, tm.current),
+                      ('ongoing', {}, tm.ongoing), ('all_tasks', [], tm.all_tasks),
+                      ('events', [], tm.events), ('schedule_errors', [], tm.schedule_errors),
+                      ('actual_schedule', [[], [], [], []], tm.actual_schedule),
+                      ('planner_schedule', [[], [], [], []], tm.planner_schedule),
+                      ('num_finished', 0, tm.num_finished),
+                      ('new_tasks', [], tm.new_tasks), ('new_freeagents', [], tm.new_freeagents))
+    r.run('[생성자] 초기값', init_values)
+
+    def reveal_first():
+        tm = TaskManager(UNIT_DEFS, 4, 1.0)
+        tm.reveal(0)
+        return expect(('ongoing 키', [0, 1, 2, 3], sorted(tm.ongoing)),
+                      ('new_tasks', [0, 1, 2, 3], tm.new_tasks),
+                      ('all_tasks의 [id, t_revealed, locations]',
+                       [[0, 0, [161, 193]], [1, 0, [1]], [2, 0, [3]], [3, 0, [257]]],
+                       [[t.task_id, t.t_revealed, t.locations] for t in tm.all_tasks]))
+    r.run('[reveal] t=0에 풀 크기만큼 공개 (로봇 4대 × 1.0)', reveal_first)
+
+    def reveal_refill():
+        tm = TaskManager(UNIT_DEFS, 4, 1.0)
+        tm.reveal(0)
+        del tm.ongoing[1], tm.ongoing[3]     # 작업 1, 3이 끝났다고 가정
+        tm.reveal(7)
+        return expect(('new_tasks', [4, 5], tm.new_tasks),
+                      ('ongoing 키', [0, 2, 4, 5], sorted(tm.ongoing)),
+                      ('all_tasks id', [0, 1, 2, 3, 4, 5], [t.task_id for t in tm.all_tasks]),
+                      ('작업 4의 [t_revealed, locations]', [7, [352, 352]], [tm.ongoing[4].t_revealed, tm.ongoing[4].locations]),
+                      ('작업 5의 locations (정의가 5개뿐이라 정의 0을 다시 씀)', [161, 193], tm.ongoing[5].locations))
+    r.run('[reveal] 빈 자리만 채우고, 정의는 순환해서 씀', reveal_refill)
+
+    def reveal_full():
+        tm = TaskManager(UNIT_DEFS, 4, 1.0)
+        tm.reveal(0)
+        tm.reveal(1)
+        return expect(('풀이 이미 차 있을 때 new_tasks', [], tm.new_tasks),
+                      ('all_tasks 개수', 4, len(tm.all_tasks)))
+    r.run('[reveal] 풀이 차 있으면 아무것도 공개하지 않음', reveal_full)
+
+    # ---- 5-3 check_finished (ongoing을 직접 채우고 current를 직접 정해서 reveal·set_assignment와 따로 채점)
+    def cf_single():
+        tm = seeded(3)
+        tm.current = [3, -1, -1]
+        tm.ongoing[3].agent_assigned = 0
+        t3 = tm.ongoing[3]
+        tm.check_finished([257, 0, 0], 5)
+        return expect(('events', [[5, 0, 3, 1]], tm.events),
+                      ('current', [-1, -1, -1], tm.current),
+                      ('작업 3이 ongoing에 남아 있는가', False, 3 in tm.ongoing),
+                      ('작업 3의 t_completed', 5, t3.t_completed),
+                      ('작업 3의 agent_assigned (그대로 둠)', 0, t3.agent_assigned),
+                      ('num_finished', 1, tm.num_finished),
+                      ('new_freeagents', [0], tm.new_freeagents))
+    r.run('[check_finished] errand 1개짜리 작업 완료', cf_single)
+
+    def cf_two():
+        tm = seeded(3)
+        tm.current = [0, -1, -1]
+        tm.check_finished([161, 0, 0], 1)
+        a = [list(tm.events), list(tm.current), tm.ongoing[0].idx_next_loc, tm.num_finished, list(tm.new_freeagents)]
+        tm.check_finished([161, 0, 0], 2)
+        b = len(tm.events)
+        tm.check_finished([193, 0, 0], 3)
+        return expect(('t=1 (161 도착) [events, current, idx_next_loc, num_finished, new_freeagents]',
+                       [[[1, 0, 0, 1]], [0, -1, -1], 1, 0, []], a),
+                      ('t=2 (161에 그대로) events 개수', 1, b),
+                      ('t=3 (193 도착) events', [[1, 0, 0, 1], [3, 0, 0, 2]], tm.events),
+                      ('t=3 current', [-1, -1, -1], tm.current),
+                      ('t=3 new_freeagents', [0], tm.new_freeagents))
+    r.run('[check_finished] errand 2개짜리 작업을 차례로 진행', cf_two)
+
+    def cf_same_cell():
+        tm = seeded(3)
+        tm.current = [4, -1, -1]
+        tm.check_finished([352, 0, 0], 1)
+        a = [list(tm.events), list(tm.current)]
+        tm.check_finished([352, 0, 0], 2)
+        return expect(('t=1 [events, current] (한 스텝에 errand 하나만)', [[[1, 0, 4, 1]], [4, -1, -1]], a),
+                      ('t=2 events', [[1, 0, 4, 1], [2, 0, 4, 2]], tm.events),
+                      ('t=2 current', [-1, -1, -1], tm.current))
+    r.run('[check_finished] 같은 칸 두 번(352,352)은 두 스텝에 걸쳐 끝남', cf_same_cell)
+
+    def cf_ignore():
+        tm = seeded(3)
+        tm.current = [-1, 1, -1]
+        tm.check_finished([257, 0, 3], 1)   # 0·2번은 배정 없이 errand 칸 위, 1번은 엉뚱한 칸
+        return expect(('events', [], tm.events), ('current', [-1, 1, -1], tm.current),
+                      ('new_freeagents', [], tm.new_freeagents), ('num_finished', 0, tm.num_finished))
+    r.run('[check_finished] 배정 없는 로봇·errand 칸이 아닌 로봇은 무시', cf_ignore)
+
+    def cf_order():
+        tm = seeded(3)
+        tm.current = [2, 1, 3]
+        tm.check_finished([3, 1, 257], 4)
+        a = [list(tm.events), list(tm.new_freeagents), tm.num_finished]
+        tm.check_finished([3, 1, 257], 5)
+        return expect(('t=4 [events, new_freeagents, num_finished]',
+                       [[[4, 0, 2, 1], [4, 1, 1, 1], [4, 2, 3, 1]], [0, 1, 2], 3], a),
+                      ('t=5 new_freeagents (매번 새로 시작)', [], tm.new_freeagents))
+    r.run('[check_finished] 로봇 번호 순서로 처리, new_freeagents는 매번 초기화', cf_order)
+
+    # ---- 5-4 set_assignment (ongoing = 작업 0~4, 로봇 3대)
+    def sa_ok():
+        tm = seeded(3)
+        ret = tm.set_assignment([0, -1, 3], 1)
+        p, a = hist(tm)
+        return expect(('반환값', True, ret), ('current', [0, -1, 3], tm.current),
+                      ('작업 0·3의 agent_assigned', [0, 2], [tm.ongoing[0].agent_assigned, tm.ongoing[3].agent_assigned]),
+                      ('planner_schedule', [[[1, 0]], [[1, -1]], [[1, 3]]], p),
+                      ('actual_schedule', [[[1, 0]], [[1, -1]], [[1, 3]]], a),
+                      ('schedule_errors', [], tm.schedule_errors))
+    r.run('[set_assignment] 정상 배정: 적용·이력·반환값', sa_ok)
+
+    def sa_repeat():
+        tm = seeded(3)
+        tm.set_assignment([0, -1, 3], 1)
+        tm.set_assignment([0, -1, 3], 2)
+        p2, a2 = hist(tm)
+        tm.set_assignment([0, 1, 3], 3)
+        p3, a3 = hist(tm)
+        return expect(('t=2 (같은 제안) planner_schedule', [[[1, 0]], [[1, -1]], [[1, 3]]], p2),
+                      ('t=2 actual_schedule', [[[1, 0]], [[1, -1]], [[1, 3]]], a2),
+                      ('t=3 (로봇 1만 바뀜) planner_schedule', [[[1, 0]], [[1, -1], [3, 1]], [[1, 3]]], p3),
+                      ('t=3 actual_schedule', [[[1, 0]], [[1, -1], [3, 1]], [[1, 3]]], a3))
+    r.run('[set_assignment] 이력은 값이 바뀔 때만 추가', sa_repeat)
+
+    def sa_reassign():
+        tm = seeded(3)
+        tm.set_assignment([0, -1, -1], 1)
+        ret = tm.set_assignment([3, -1, -1], 2)     # 작업 0은 아직 시작 전이라 바꿀 수 있음
+        return expect(('반환값', True, ret), ('current', [3, -1, -1], tm.current),
+                      ('작업 0의 agent_assigned (되돌림)', -1, tm.ongoing[0].agent_assigned),
+                      ('작업 3의 agent_assigned', 0, tm.ongoing[3].agent_assigned))
+    r.run('[set_assignment] 재배정하면 이전 작업의 agent_assigned는 -1', sa_reassign)
+
+    def sa_size():
+        tm = seeded(3)
+        ret = tm.set_assignment([0, 1], 1)
+        p, a = hist(tm)
+        return expect(('반환값', False, ret),
+                      ('schedule_errors (timestep = t+1)', [[-1, -1, -1, 2, ERR_SIZE]], tm.schedule_errors),
+                      ('current (적용 안 함)', [-1, -1, -1], tm.current),
+                      ('작업 0의 agent_assigned', -1, tm.ongoing[0].agent_assigned),
+                      ('planner_schedule (검증 전에 기록)', [[[1, 0]], [[1, 1]], []], p),
+                      ('actual_schedule (통과하지 못해 기록 없음)', [[], [], []], a))
+    r.run('[set_assignment] 길이 오류: 제안 이력만 남고 적용·실제 이력은 없음', sa_size)
+
+    def sa_done():
+        tm = seeded(3)
+        ret = tm.set_assignment([9, -1, -1], 4)     # 9는 ongoing에 없는 id
+        return expect(('반환값', False, ret),
+                      ('schedule_errors', [[9, 0, -1, 5, ERR_DONE]], tm.schedule_errors),
+                      ('current', [-1, -1, -1], tm.current))
+    r.run('[set_assignment] ① ongoing에 없는 작업 (task already finished)', sa_done)
+
+    def sa_same():
+        tm = seeded(3)
+        ret = tm.set_assignment([-1, 2, 2], 1)
+        return expect(('반환값', False, ret),
+                      ('schedule_errors (agent2 = 먼저 제안한 로봇)', [[2, 2, 1, 2, ERR_SAME]], tm.schedule_errors))
+    r.run('[set_assignment] ② 같은 작업을 동시에 제안', sa_same)
+
+    def sa_open():
+        tm = seeded(3)
+        tm.set_assignment([0, -1, -1], 1)
+        tm.ongoing[0].idx_next_loc = 1              # 작업 0의 첫 errand를 끝냈다고 가정
+        r1 = tm.set_assignment([1, -1, -1], 2)
+        r2 = tm.set_assignment([-1, -1, -1], 3)
+        r3 = tm.set_assignment([0, 1, -1], 4)       # 같은 작업을 유지하면 통과
+        return expect(('[t=2 반환값, t=3 반환값, t=4 반환값]', [False, False, True], [r1, r2, r3]),
+                      ('schedule_errors', [[1, 0, 0, 3, ERR_OPEN], [-1, 0, 0, 4, ERR_OPEN]], tm.schedule_errors),
+                      ('current', [0, 1, -1], tm.current))
+    r.run('[set_assignment] ③ 시작한 작업은 끝날 때까지 바꿀 수 없음 (-1 포함)', sa_open)
+
+    def sa_first_only():
+        tm = seeded(3)
+        ret = tm.set_assignment([3, 3, 9], 1)       # 로봇 1의 ②가 로봇 2의 ①보다 먼저 걸림
+        return expect(('반환값', False, ret),
+                      ('schedule_errors (첫 오류 하나만)', [[3, 1, 0, 2, ERR_SAME]], tm.schedule_errors))
+    r.run('[set_assignment] 오류는 로봇 순서로 처음 하나만 기록', sa_first_only)
+
+    # ---- 5-5 update
+    def upd_order():
+        tm = TaskManager(UNIT_DEFS, 2, 1.0)
+        tm.reveal(0)                                # 작업 0 [161,193], 작업 1 [1]
+        tm.update([1, 0], [1, -1], 1)               # 로봇 0이 작업 1의 errand 칸(1)에 서서 배정받음
+        p, a = hist(tm)
+        return expect(('events (배정한 스텝에 바로 진행)', [[1, 0, 1, 1]], tm.events),
+                      ('new_freeagents', [0], tm.new_freeagents),
+                      ('current', [-1, -1], tm.current),
+                      ('new_tasks (끝난 자리를 같은 스텝에 채움)', [2], tm.new_tasks),
+                      ('ongoing 키', [0, 2], sorted(tm.ongoing)),
+                      ('actual_schedule', [[[1, 1]], [[1, -1]]], a))
+    r.run('[update] set_assignment → check_finished → reveal 순서', upd_order)
+
+
+# 전체 trace는 메서드를 하나씩 불러 가며 스텝마다 대조합니다.
+ASPECTS = [
+    ('배정 검증·적용', 'set_assignment', ['ret', 'errors_new', 'current', 'assigned']),
+    ('이력 기록', 'set_assignment', ['planner_new', 'actual_new']),
+    ('errand 진행', 'check_finished', ['events_new', 'new_freeagents', 'num_finished', 'current', 'progress']),
+    ('작업 공개', 'reveal', ['pool_ids', 'new_tasks']),
+]
+FIELD_DESC = {'ret': '반환값', 'errors_new': '이번에 추가된 schedule_errors', 'current': 'current',
+              'assigned': 'agent_assigned가 있는 작업 [id, 로봇]',
+              'planner_new': '이번에 추가된 planner_schedule [로봇, t, 작업]',
+              'actual_new': '이번에 추가된 actual_schedule [로봇, t, 작업]',
+              'events_new': '이번에 추가된 events', 'new_freeagents': 'new_freeagents',
+              'num_finished': 'num_finished', 'progress': '진행 중인 작업 [id, idx_next_loc]',
+              'pool_ids': 'ongoing 키', 'new_tasks': 'new_tasks'}
+
+
+def _trace_run(tr):
+    """사용자 TaskManager로 trace를 실행해, 단계별 상태와 처음 실패한 지점을 모은다."""
+    from lorr.tasks import TaskManager
+    tm = TaskManager(tr['task_defs'], tr['team_size'], tr['num_tasks_reveal'])
+    n = tr['team_size']
+    tm.reveal(0)
+    init = {'pool_ids': sorted(tm.ongoing), 'new_tasks': list(tm.new_tasks)}
+    got = []
+    for st in tr['steps']:
+        t, row = st['t'], {}
+        ne, nerr = len(tm.events), len(tm.schedule_errors)
+        pl = [len(s) for s in tm.planner_schedule]
+        ac = [len(s) for s in tm.actual_schedule]
+        try:
+            ret = tm.set_assignment(list(st['proposal']), t)
+            row['set_assignment'] = {
+                'ret': ret, 'current': list(tm.current), 'errors_new': [list(e) for e in tm.schedule_errors[nerr:]],
+                'planner_new': [[a] + list(e) for a in range(n) for e in tm.planner_schedule[a][pl[a]:]],
+                'actual_new': [[a] + list(e) for a in range(n) for e in tm.actual_schedule[a][ac[a]:]],
+                'assigned': [[i, tk.agent_assigned] for i, tk in sorted(tm.ongoing.items()) if tk.agent_assigned != -1]}
+        except Exception as e:  # noqa: BLE001
+            row['set_assignment'] = e
+        try:
+            tm.check_finished(list(st['locs']), t)
+            row['check_finished'] = {
+                'events_new': [list(e) for e in tm.events[ne:]], 'new_freeagents': list(tm.new_freeagents),
+                'num_finished': tm.num_finished, 'current': list(tm.current),
+                'progress': [[i, tk.idx_next_loc] for i, tk in sorted(tm.ongoing.items()) if tk.idx_next_loc > 0]}
+        except Exception as e:  # noqa: BLE001
+            row['check_finished'] = e
+        try:
+            tm.reveal(t)
+            row['reveal'] = {'pool_ids': sorted(tm.ongoing), 'new_tasks': list(tm.new_tasks)}
+        except Exception as e:  # noqa: BLE001
+            row['reveal'] = e
+        got.append(row)
+    return tm, init, got
+
+
+def _err_text(e):
+    return '미구현 (NotImplementedError)' if isinstance(e, NotImplementedError) else '%s: %s' % (type(e).__name__, e)
+
+
+def _first_fail(tr, got, method, fields):
+    for st, row in zip(tr['steps'], got):
+        g = row[method]
+        if isinstance(g, Exception):
+            return st, '%s 호출 중 예외: %s' % (method, _err_text(g))
+        exp = st[method]
+        for f in fields:
+            d = first_diff(normalize(exp[f]), normalize(g[f]), FIELD_DESC[f])
+            if d:
+                return st, d
+    return None, None
+
+
+def _input_text(st, n):
+    prop = st['proposal']
+    busy = ['%d→%d' % (a, x) for a, x in enumerate(prop) if x != -1]
+    s = 'proposal(길이 %d%s): %s' % (len(prop), '' if len(prop) == n else ', 로봇 수 %d와 다름' % n,
+                                      ', '.join(busy) if busy else '모두 -1')
+    return s + '\n      locs: %s' % st['locs']
+
+
+def stage5_trace(r, tr):
+    tag = tr['name']
+    box = {}
+
+    def run():
+        box['tm'], box['init'], box['got'] = _trace_run(tr)
+        return True
+    r.run('[trace %s] 실행 준비 (생성자·reveal(0))' % tag, run)
+    if 'got' not in box:
+        return
+    tm, got, n = box['tm'], box['got'], tr['team_size']
+    r.run('[trace %s] 초기 공개 (t=0)' % tag, lambda: expect(('초기 공개', tr['initial'], box['init'])))
+
+    fails = []
+    for title, method, fields in ASPECTS:
+        st, d = _first_fail(tr, got, method, fields)
+        if st is None:
+            r.check('[trace %s] %s (%d스텝)' % (tag, title, len(tr['steps'])), True)
+            continue
+        fails.append((st['t'], [a[1] for a in ASPECTS].index(method), title))
+        detail = 't=%d %s 뒤 — %s' % (st['t'], method, d)
+        if VERBOSE:
+            detail += '\n      이번 스텝 입력 %s' % _input_text(st, n)
+            g = got[tr['steps'].index(st)][method]
+            if not isinstance(g, Exception):
+                for f in fields:
+                    if normalize(st[method][f]) != normalize(g[f]):
+                        detail += '\n      [%s]\n        기대 %s\n        받음 %s' % (FIELD_DESC[f], st[method][f], g[f])
+        r.check('[trace %s] %s' % (tag, title), False, detail)
+    if fails:
+        t, _, title = min(fails)
+        r.info('[trace %s] 가장 먼저 어긋난 곳' % tag, False,
+               't=%d「%s」— 뒤의 실패는 이것 때문일 수 있으니 여기부터 고치세요' % (t, title))
+
+    f = tr['final']
+    r.run('[trace %s] all_tasks (id, 공개, 위치, 완료)' % tag,
+          lambda: expect(('all_tasks', f['all_tasks'],
+                          [[t.task_id, t.t_revealed, list(t.locations), t.t_completed] for t in tm.all_tasks])))
+
+    def via_update():
+        from lorr.tasks import TaskManager
+        u = TaskManager(tr['task_defs'], n, tr['num_tasks_reveal'])
+        u.reveal(0)
+        for st in tr['steps']:
+            u.update(list(st['locs']), list(st['proposal']), st['t'])
+        return expect(('events', f['events'], u.events), ('schedule_errors', f['schedule_errors'], u.schedule_errors),
+                      ('actual_schedule', f['actual_schedule'], u.actual_schedule),
+                      ('planner_schedule', f['planner_schedule'], u.planner_schedule),
+                      ('num_finished', f['num_finished'], u.num_finished))
+    r.run('[trace %s] update()로 실행한 최종 결과' % tag, via_update)
+
+
 def stage5():
     r = Report(5, '작업 관리자 (lorr.tasks.TaskManager)')
-    from lorr.tasks import TaskManager
-    from lorr.problem import load_problem
+    import lorr.tasks  # noqa: F401  (import 실패는 준비 단계 오류로 보고)
+    stage5_units(r)
     for tr in fx('stage5_tasks.json'):
-        tag = os.path.basename(tr['problem'])
-        box = {}
-
-        def build(tr=tr):
-            p = load_problem(dpath(tr['problem']))
-            tm = TaskManager(p.task_defs, p.team_size, p.num_tasks_reveal)
-            tm.reveal(0)
-            box['init'] = {'pool_ids': sorted(tm.ongoing), 'new_tasks': list(tm.new_tasks)}
-            snaps = {}
-            for st in tr['steps']:
-                tm.update(list(st['locs']), list(st['proposal']), st['t'])
-                if str(st['t']) in tr['snapshots']:
-                    snaps[str(st['t'])] = {'num_finished': tm.num_finished, 'current': list(tm.current),
-                                           'pool_ids': sorted(tm.ongoing), 'new_tasks': list(tm.new_tasks),
-                                           'new_freeagents': list(tm.new_freeagents)}
-            box['tm'], box['snaps'] = tm, snaps
-            return True
-        r.run('%s: 전체 trace 실행' % tag, build)
-        if 'tm' not in box:
-            continue
-        tm, f = box['tm'], tr['final']
-        r.run('%s: 초기 공개 (t=0)' % tag, lambda: same(tr['initial'], box['init']))
-        r.run('%s: 중간 스냅샷' % tag, lambda: same(tr['snapshots'], box['snaps']))
-        r.run('%s: events' % tag, lambda: same(f['events'], [list(e) for e in tm.events]))
-        r.run('%s: schedule_errors' % tag, lambda: same(f['schedule_errors'], [list(e) for e in tm.schedule_errors]))
-        r.run('%s: actual_schedule' % tag, lambda: same(f['actual_schedule'], [[list(e) for e in s] for s in tm.actual_schedule]))
-        r.run('%s: planner_schedule' % tag, lambda: same(f['planner_schedule'], [[list(e) for e in s] for s in tm.planner_schedule]))
-        r.run('%s: num_finished' % tag, lambda: same(f['num_finished'], tm.num_finished))
-        r.run('%s: all_tasks (id, 공개, 위치, 완료)' % tag,
-              lambda: same(f['all_tasks'], [[t.task_id, t.t_revealed, list(t.locations), t.t_completed] for t in tm.all_tasks]))
+        stage5_trace(r, tr)
     return r
 
 
