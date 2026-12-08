@@ -1,5 +1,5 @@
 {
- "teamSize": 12,
+ "num_agents": 12,
  "steps": [
   {
    "actions": "W,R,W,C,W,W,R,W,W,W,W,F",

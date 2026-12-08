@@ -1,33 +1,10 @@
 # Stage 5. 작업 관리자 (`lorr/tasks.py`)
 
-기능: F08, F09, F10, F11
+Stage 6 시뮬레이터가 로봇의 이동 결과와 배정 제안을 넘기면, 작업 관리자는 작업 상태를 갱신하고 출력에 쓸 이력을 쌓습니다.
 
-## 문제
+## 1. `Task`
 
-작업 관리자는 시뮬레이션 한 스텝마다 세 가지 일을 합니다.
-
-| 일 | 메서드 | 한 줄 요약 |
-|---|---|---|
-| 배정 | `set_assignment` | 스케줄러의 배정 제안을 검증하고, 통과하면 적용합니다. |
-| 진행 | `check_finished` | 로봇이 errand 칸에 도착했으면 작업을 한 칸 진행합니다. |
-| 공개 | `reveal` | 끝난 작업 자리에 새 작업을 공개해 풀 크기를 유지합니다. |
-
-이 과정을 모두 출력용 기록으로 남깁니다. 원본 LoRR의 **기록 시점과 오류 형식**을 그대로 재현해야 Stage 6에서 원본 출력과 일치합니다.
-
-## 이 문서를 읽는 법
-
-- `n`은 로봇 수(`self.num_agents`)입니다.
-- 메서드 절은 모두 **바꾸는 속성 → 규칙 → 예** 순서입니다. "바꾸는 속성"에 없는 속성은 건드리면 안 됩니다. 채점기가 확인합니다.
-- 규칙은 `self.planner_schedule[a].append((t, proposal[a]))`처럼 **어느 속성에 무엇을 하는지** 코드로 적습니다. 코드로 적힌 규칙은 그대로 옮겨 써도 됩니다.
-- "마지막 기록"은 리스트의 마지막 원소 `[-1]`입니다. 이력의 원소는 `(t, 작업 id)`이므로 마지막 기록의 작업 id는 `[-1][1]`입니다.
-
----
-
-## 1. 데이터
-
-### 1-1. `Task`
-
-작업 하나입니다. 생성자는 스켈레톤에 이미 있습니다.
+**Purpose** 작업 하나의 방문 순서와 진행 상태를 보관합니다. `locations`는 정수 목록이고 나머지 속성은 정수입니다.
 
 | 속성 | 뜻 | 바꾸는 메서드 |
 |---|---|---|
@@ -38,11 +15,21 @@
 | `agent_assigned` | 이 작업을 맡은 로봇. 처음엔 -1 | `apply_assignment` |
 | `t_completed` | 끝난 시각. 처음엔 -1 | `check_finished` |
 
-구현할 메서드는 두 개입니다.
-- `next_loc()`: `self.locations[self.idx_next_loc]`
-- `finished()`: `self.idx_next_loc == len(self.locations)`
+### 1.1 `__init__(task_id, locations, t_revealed)`
 
-### 1-2. `TaskManager(task_defs, num_agents, num_tasks_reveal)`
+작업 ID, 방문 위치 목록, 공개 시각을 저장합니다. 첫 방문 인덱스는 0이고 담당 로봇과 완료 시각은 각각 -1입니다.
+
+### 1.2 `next_loc()`
+
+다음 방문 지점의 선형 위치를 반환합니다. 아직 방문할 지점이 있을 때 호출합니다.
+
+### 1.3 `finished()`
+
+완료한 방문 수가 전체 방문 수와 같으면 `True`를 반환합니다.
+
+## 2. `TaskManager`
+
+**Purpose** 전체 로봇의 현재 배정과 공개 작업 풀을 관리하고, 시뮬레이터가 출력할 이력을 누적합니다.
 
 | 속성 | 초기값 | 뜻 | 바꾸는 메서드 |
 |---|---|---|---|
@@ -53,31 +40,32 @@
 | `ongoing` | `{}` | `{작업 id: Task}`. 공개됐고 아직 끝나지 않은 작업 | `reveal`(추가), `check_finished`(제거) |
 | `all_tasks` | `[]` | 공개된 순서대로 모든 Task. 끝나도 지우지 않습니다. | `reveal` |
 | `current` | `[-1] * n` | `current[로봇]` = 지금 맡은 작업 id. -1이면 배정 없음 | `apply_assignment`, `check_finished` |
-| `planner_schedule` | `[[] for _ in range(n)]` | 로봇별 **제안** 이력. 원소는 `(t, 작업 id)` | `record_proposal` |
-| `actual_schedule` | `[[] for _ in range(n)]` | 로봇별 **실제 적용** 이력. 원소는 `(t, 작업 id)` | `record_actual` |
+| `planner_schedule` | 로봇별 빈 리스트 | 로봇별 **제안** 이력. 원소는 `(t, 작업 id)` | `record_proposal` |
+| `actual_schedule` | 로봇별 빈 리스트 | 로봇별 **실제 적용** 이력. 원소는 `(t, 작업 id)` | `record_actual` |
 | `schedule_errors` | `[]` | 거부된 배정. 원소는 `[작업 id, 로봇1, 로봇2, timestep, 설명]` | `set_assignment` |
-| `events` | `[]` | errand 진행 기록. 원소는 `[t, 로봇, 작업 id, 진행 후 idx_next_loc]` | `check_finished` |
+| `events` | `[]` | 모든 로봇의 errand 완료 이벤트를 한 리스트에 누적합니다. 원소는 `[t, agent_id, task_id, idx_next_loc]`이며 마지막 값은 증가 이후의 값입니다. | `check_finished` |
 | `num_finished` | `0` | 끝난 작업 수 | `check_finished` |
 | `new_tasks` | `[]` | 가장 최근 `reveal`에서 공개된 작업 id | `reveal` |
 | `new_freeagents` | `[]` | 가장 최근 `check_finished`에서 작업을 끝낸 로봇 | `check_finished` |
 
 `task_defs`, `num_agents`, `next_id`를 뺀 나머지 이름은 채점기가 직접 읽습니다. 이름을 바꾸지 마세요.
 
----
+### 2.1 `__init__(task_defs, num_agents, num_tasks_reveal)`
 
-## 2. 공개 `reveal(t)`
+작업 정의 목록, 로봇 수, 로봇당 공개 작업 수를 받아 위 표대로 초기화합니다. 각 로봇의 이력에는 독립된 빈 리스트를 둡니다. 첫 공개는 호출자가 `reveal(0)`으로 시작합니다.
+
+### 2.2 공개 `reveal(t)`
+
+**목적 · Purpose.** 공개된 미완료 작업이 줄어들면 새 작업을 공개해 스케줄러가 다음에 배정할 후보를 확보합니다. **반환 · Returns.** `None`을 반환하며, 이번에 공개한 ID는 `new_tasks`에서 읽습니다.
+
+`t`는 호출하는 쪽에서 전달하는 **현재 시뮬레이션 시각**입니다. 이 호출에서 공개하는 각 작업의 `t_revealed`에 `t`를 기록합니다. 시뮬레이션 시각은 호출 전후에 그대로입니다. 첫 스텝 전에는 시각이 `0`이므로 `reveal(0)`을 한 번 호출해 초기 작업 풀을 구성합니다.
 
 **바꾸는 속성**: `new_tasks`, `next_id`, `ongoing`, `all_tasks`
 
 **규칙**
-1. `self.new_tasks = []`
-2. `len(self.ongoing) < self.pool_size`인 동안 반복합니다.
-   1. `task_id = self.next_id`
-   2. `task = Task(task_id, self.task_defs[task_id % len(self.task_defs)], t)`. 정의가 바닥나면 처음 정의부터 다시 씁니다. id는 되돌아가지 않습니다.
-   3. `self.ongoing[task_id] = task`, `self.all_tasks.append(task)`, `self.new_tasks.append(task_id)`
-   4. `self.next_id += 1`
-
-시뮬레이션을 시작하기 전에 `reveal(0)`을 한 번 호출합니다.
+1. 이번 호출에서 공개한 작업만 `new_tasks`에 남깁니다. 풀이 이미 차 있으면 이 목록은 비어 있습니다.
+2. 공개된 미완료 작업 수가 `pool_size`에 이를 때까지 빈자리마다 작업 하나를 공개합니다. 방문 순서는 `task_defs`에서 차례로 가져오고, 마지막 정의를 썼으면 첫 정의로 돌아갑니다. 새 작업의 ID는 `next_id`, 공개 시각은 `t`입니다.
+3. 작업 하나를 공개할 때마다 같은 `Task`를 ID로 찾을 수 있게 `ongoing`에 등록하고, 공개 순서대로 `all_tasks`에 남깁니다. `new_tasks`에는 ID만 남깁니다. 다음 ID는 하나 커지며, 정의를 다시 사용할 때도 계속 증가합니다.
 
 **예** (정의 5개, 로봇 4대, `num_tasks_reveal` 1.0 → `pool_size` 4)
 - `reveal(0)` → `new_tasks == [0, 1, 2, 3]`
@@ -86,41 +74,15 @@
 
 ---
 
-## 3. 배정 `set_assignment(proposal, t) -> bool`
+### 2.3 제안 이력 `record_proposal(proposal, t)`
 
-`proposal`은 로봇별 작업 id 목록이고, `-1`은 배정 없음입니다. **길이가 `n`과 다를 수 있습니다.**
-
-배정은 네 단계로 나뉘고, 단계마다 보조 메서드가 하나씩 있습니다. `set_assignment`는 이들을 순서대로 부르기만 합니다. 아래 코드가 이 절의 명세이고, 그대로 써도 됩니다.
-
-```python
-def set_assignment(self, proposal, t):
-    self.record_proposal(proposal, t)              # 3-1. 제안 이력  (항상)
-    error = self.find_schedule_error(proposal, t)  # 3-2. 검증       (읽기만)
-    if error is not None:
-        self.schedule_errors.append(error)         #      실패: 오류 하나만 남기고 끝
-        return False
-    self.apply_assignment(proposal)                # 3-3. 적용       (통과했을 때만)
-    self.record_actual(t)                          # 3-4. 실제 이력  (통과했을 때만)
-    return True
-```
-
-| 단계 | 메서드 | 바꾸는 속성 | 검증 실패 시 |
-|---|---|---|---|
-| 3-1 | `record_proposal` | `planner_schedule` | 실행됨 |
-| 3-2 | `find_schedule_error` | 없음 | 실행됨 |
-| — | (`set_assignment` 본문) | `schedule_errors` | 오류 하나 추가 |
-| 3-3 | `apply_assignment` | `current`, `Task.agent_assigned` | 실행 안 됨 |
-| 3-4 | `record_actual` | `actual_schedule` | 실행 안 됨 |
-
-### 3-1. 제안 이력 `record_proposal(proposal, t)`
+`proposal`은 로봇 번호 순서의 작업 ID 목록이고 `t`는 이동이 끝난 시각입니다. 제안을 기록하고 `None`을 반환합니다.
 
 **바꾸는 속성**: `planner_schedule`
 
-**규칙**: `a = 0 … min(len(proposal), n) - 1`마다
-- `self.planner_schedule[a]`가 비어 있거나, 그 마지막 기록의 작업 id(`self.planner_schedule[a][-1][1]`)가 `proposal[a]`와 다르면
-- `self.planner_schedule[a].append((t, proposal[a]))`
+로봇 하나의 이력은 `(시각, 작업 ID)` 쌍의 목록입니다. 예를 들어 `[(1, 4), (3, 2)]`에서 마지막 기록은 `(3, 2)`이고, 새 제안과 비교할 작업 ID는 `2`입니다.
 
-범위가 `min(...)`인 이유는 두 가지입니다. 제안 길이가 틀려도 있는 만큼은 기록하고, 로봇 수보다 긴 부분은 버리기 위해서입니다.
+**규칙** 제안을 받은 로봇만 확인합니다. 각 로봇의 첫 제안은 항상 기록하고, 이후에는 마지막 기록과 작업 ID가 달라질 때만 `(t, 작업 ID)`를 남깁니다. `-1`도 같은 규칙을 따릅니다. 로봇 수를 넘는 제안은 건너뜁니다.
 
 **예** (로봇 3대)
 
@@ -130,7 +92,7 @@ def set_assignment(self, proposal, t):
 | 이어서 `record_proposal([0, 1, 3], 2)` | `[[(1, 0)], [(1, -1), (2, 1)], [(1, 3)]]` (로봇 1만 바뀌어서 로봇 1에만 추가) |
 | 처음 상태에서 `record_proposal([0, 1], 1)` | `[[(1, 0)], [(1, 1)], []]` (로봇 2는 제안이 없어 기록 없음) |
 
-### 3-2. 검증 `find_schedule_error(proposal, t) -> list | None`
+### 2.4 검증 `find_schedule_error(proposal, t) -> list | None`
 
 **바꾸는 속성**: 없음. 읽기만 하고, `schedule_errors`에도 추가하지 않습니다. 추가는 `set_assignment`가 합니다.
 
@@ -139,22 +101,17 @@ def set_assignment(self, proposal, t):
 **규칙**: 아래 순서로 검사하다가 처음 걸리는 오류를 바로 반환합니다.
 
 1. `len(proposal) != n`이면 `[-1, -1, -1, t + 1, "Invalid schedule size"]`를 반환합니다. 로봇별 검사는 하지 않습니다.
-2. `first_owner = {}`를 만듭니다. `{작업 id: 이 제안에서 그 작업을 처음 고른 로봇}`입니다.
-3. 로봇 `i = 0, 1, …, n-1` 순서로 `x = proposal[i]`, `cur = self.current[i]`에 대해 ①②③을 차례로 검사합니다.
+2. 로봇 번호가 작은 쪽부터 검사합니다. 아래 표에서 `i`는 검사 중인 로봇, `x`는 그 로봇이 제안한 작업 ID입니다. 로봇 한 대에 대해 ①~③을 마친 뒤 다음 로봇으로 넘어갑니다.
 
-| | 조건 | 반환할 오류 |
+| 순서 | 조건 | 반환할 오류 |
 |---|---|---|
-| ① | `x != -1`이고 `x not in self.ongoing` | `[x, i, -1, t + 1, "task already finished"]` |
-| ② | `x != -1`이고 `x in first_owner` | `[x, i, first_owner[x], t + 1, "task is already assigned by the second agent at the same time"]` |
-| ③ | `cur != -1`이고 `self.ongoing[cur].idx_next_loc > 0`이고 `x != cur` | `[x, i, self.ongoing[cur].agent_assigned, t + 1, "task is already opened by the second agent"]` |
+| ① | 제안한 작업이 `ongoing`에 없습니다. 배정 없음(`-1`)은 허용합니다. 공개 전 작업과 완료된 작업은 같은 메시지를 씁니다. | `[x, i, -1, t + 1, "task already finished"]` |
+| ② | 앞 번호 로봇 `j`가 이 제안에서 같은 작업을 먼저 골랐습니다. 여러 로봇이 `-1`을 고르는 것은 허용합니다. | `[x, i, j, t + 1, "task is already assigned by the second agent at the same time"]` |
+| ③ | 현재 맡은 작업의 errand를 하나 이상 마쳤는데 다른 작업을 고르거나 배정을 내려놓으려 합니다. `owner`는 현재 작업의 `agent_assigned`입니다. | `[x, i, owner, t + 1, "task is already opened by the second agent"]` |
 
-   셋 다 통과하고 `x != -1`이면 `first_owner[x] = i`를 기록합니다.
-4. 끝까지 오류가 없으면 `None`을 반환합니다.
+②를 판정하려면 작업별로 이번 제안에서 처음 고른 로봇을 기억해야 합니다. ③의 현재 배정은 제안 적용 전의 값입니다. 끝난 작업은 `check_finished`가 배정에서 해제하므로 현재 맡은 작업은 항상 `ongoing`에서 찾을 수 있습니다.
 
-각 오류의 뜻은 이렇습니다.
-- ① 공개 전이거나 이미 끝난 작업을 골랐습니다. 두 경우 모두 메시지는 "already finished"입니다.
-- ② 앞 번호 로봇이 같은 작업을 이미 골랐습니다. `-1`은 여러 로봇이 함께 골라도 됩니다.
-- ③ 지금 맡은 작업 `cur`를 이미 시작했는데(errand를 하나 이상 마침) 다른 것으로 바꾸려 합니다. **시작한 작업은 끝날 때까지 바꿀 수 없습니다.** `x == -1`로 내려놓는 것도 안 됩니다. `cur`는 이번 제안을 적용하기 **전**의 배정입니다. 작업을 끝낸 로봇은 `check_finished`가 이미 `current`를 -1로 바꿔 두었으므로, `cur != -1`이면 그 작업은 항상 `ongoing`에 있습니다.
+모든 로봇이 통과하면 `None`을 반환합니다.
 
 **예** (로봇 3대, `ongoing` = 작업 0~4, `current = [-1, -1, -1]`, `t = 1`)
 
@@ -169,68 +126,77 @@ def set_assignment(self, proposal, t):
 | 같은 상태에서 `[-1, -1, -1]` | `[-1, 0, 0, 2, "...opened..."]` |
 | 같은 상태에서 `[0, 1, -1]` | `None` (시작한 작업을 유지하면 통과) |
 
-### 3-3. 적용 `apply_assignment(proposal)`
+### 2.5 적용 `apply_assignment(proposal)`
+
+검증을 통과한 제안을 받아 배정을 바꾸고 `None`을 반환합니다.
 
 **바꾸는 속성**: `current`, `Task.agent_assigned`
 
 **전제**: `find_schedule_error`를 통과한 제안입니다. 길이가 `n`이고, -1이 아닌 작업은 모두 `ongoing`에 있습니다.
 
 **규칙**: 순서를 지켜야 합니다.
-1. **지우기**: `self.current`의 각 `task_id`가 -1이 아니면 `self.ongoing[task_id].agent_assigned = -1`
-2. **쓰기**: `a = 0 … n-1`마다 `self.current[a] = proposal[a]`. `proposal[a] != -1`이면 `self.ongoing[proposal[a]].agent_assigned = a`
+1. 기존 배정에 있던 작업들의 담당자를 모두 미배정(-1)으로 되돌립니다.
+2. 로봇별 현재 배정을 제안대로 교체합니다. 작업을 맡은 로봇은 그 작업의 담당자로도 기록합니다.
 
 순서를 뒤집으면, 같은 작업을 계속 맡는 로봇의 `agent_assigned`가 쓰자마자 지워집니다.
 
 **예**: `current = [0, 1, -1]`(작업 0은 로봇 0, 작업 1은 로봇 1 담당)에서 `apply_assignment([0, 3, -1])`
 → `current == [0, 3, -1]`, 작업 0의 `agent_assigned == 0`(유지), 작업 1은 -1, 작업 3은 1
 
-### 3-4. 실제 이력 `record_actual(t)`
+### 2.6 실제 이력 `record_actual(t)`
+
+갱신 시각 `t`를 받아 현재 배정을 기록하고 `None`을 반환합니다.
 
 **바꾸는 속성**: `actual_schedule`
 
-**규칙**: `a = 0 … n-1`마다
-- `self.actual_schedule[a]`가 비어 있거나, 그 마지막 기록의 작업 id가 `self.current[a]`와 다르면
-- `self.actual_schedule[a].append((t, self.current[a]))`
+**규칙** 모든 로봇의 `current`를 확인합니다. 첫 배정이거나 마지막 실제 기록과 작업 ID가 다를 때만 해당 로봇의 이력에 `(t, 작업 ID)`를 남깁니다. 첫 배정이 `-1`이어도 기록합니다.
 
-3-1과 모양이 같지만, 기준이 `proposal`이 아니라 **`self.current`**이고 범위는 로봇 전체입니다.
-
-이 메서드는 검증을 통과한 스텝에만 불립니다. 그래서 작업을 끝내 `current`가 -1이 되더라도, 그 사실은 **다음에 검증을 통과하는 스텝**에야 `(t, -1)`로 남습니다(§6의 로봇 11).
+이 메서드는 검증을 통과한 스텝에만 불립니다. 그래서 작업을 끝내 `current`가 -1이 되더라도, 그 사실은 **다음에 검증을 통과하는 스텝**에야 `(t, -1)`로 남습니다(아래 시나리오 예시의 로봇 11).
 
 ---
 
-## 4. 진행 `check_finished(locs, t)`
+### 2.7 배정 `set_assignment(proposal, t) -> bool`
+
+**입력과 반환 · Parameters / Returns.** `proposal`은 로봇 번호 순서의 작업 ID 목록이고, `t`는 호출자가 넘긴 갱신 시각입니다. 배정을 적용했으면 `True`, 거부했으면 `False`입니다.
+
+**상태 변경 · State Changes.** 모든 제안은 제안 이력에 남깁니다. 검증 실패 시 오류를 추가하고 기존 배정과 실제 이력을 유지합니다. 성공 시 현재 배정과 작업별 담당자를 갱신하고 실제 이력을 기록합니다.
+
+`proposal`은 로봇별 작업 id 목록이고, `-1`은 배정 없음입니다. **길이가 `n`과 다를 수 있습니다.**
+
+아래 순서로 배정을 처리합니다. 검증에서 오류가 나오면 그 자리에서 종료합니다.
+
+| 단계 | 메서드 | 바꾸는 속성 | 검증 실패 시 |
+|---|---|---|---|
+| 2.3 | `record_proposal` | `planner_schedule` | 실행됨 |
+| 2.4 | `find_schedule_error` | 없음 | 실행됨 |
+| — | (`set_assignment` 본문) | `schedule_errors` | 오류 하나 추가 |
+| 2.5 | `apply_assignment` | `current`, `Task.agent_assigned` | 실행 안 됨 |
+| 2.6 | `record_actual` | `actual_schedule` | 실행 안 됨 |
+
+### 2.8 진행 `check_finished(locs, t)`
+
+**목적 · Purpose.** 이동 결과를 작업 진행으로 반영해 완료된 작업과 다음 스텝에 배정 가능한 로봇을 확정합니다. **반환 · Returns.** `None`을 반환합니다.
 
 `locs`는 이동이 끝난 뒤 로봇별 선형 위치입니다.
+
+`events`는 전체 로봇이 완료한 errand의 누적 기록입니다. 로봇마다 **현재 맡은 작업**의 다음 방문 위치에 도착했는지 확인합니다. 도착했다면 `idx_next_loc`을 먼저 1 늘리고, 그 값을 담은 이벤트 한 건을 추가합니다. 예를 들어 시각 3에 로봇 2가 작업 5의 첫 errand를 완료하면 `idx_next_loc`은 `0`에서 `1`이 되고 `[3, 2, 5, 1]`을 기록합니다. 마지막 errand도 같은 형식으로 기록합니다.
 
 **바꾸는 속성**: `new_freeagents`, `current`, `ongoing`, `num_finished`, `events`, `Task.idx_next_loc`, `Task.t_completed`
 
 **규칙**
-1. `self.new_freeagents = []`
-2. 로봇 `k = 0, 1, …, n-1` 순서로
-   1. `task_id = self.current[k]`. -1이면 다음 로봇으로 넘어갑니다.
-   2. `task = self.ongoing[task_id]`. `locs[k] != task.next_loc()`이면 다음 로봇으로 넘어갑니다.
-   3. `task.idx_next_loc += 1`
-   4. `task.finished()`이면
-      - `self.current[k] = -1`
-      - `del self.ongoing[task_id]`
-      - `task.t_completed = t`
-      - `self.num_finished += 1`
-      - `self.new_freeagents.append(k)`
-      - `task.agent_assigned`는 **그대로 둡니다.**
-   5. `self.events.append([t, k, task_id, task.idx_next_loc])` (증가한 뒤의 값)
+1. 이번 호출에서 작업을 끝낸 로봇을 모을 빈 목록으로 시작합니다.
+2. 로봇 번호 순서로 현재 배정을 확인합니다. 맡은 작업이 있고 이동 후 위치가 다음 방문 지점과 일치할 때만 방문 하나를 완료 처리합니다. 완료 이벤트에는 증가한 방문 인덱스를 기록합니다.
+3. 마지막 방문까지 마쳤으면 로봇의 현재 배정을 -1로 되돌리고 작업을 `ongoing`에서 제외합니다. 작업에 완료 시각 `t`를 남기고, 완료 작업 수를 하나 늘리며, 로봇 번호를 `new_freeagents`에 남깁니다. 완료된 작업 객체에는 마지막 담당자 번호가 남습니다.
 
 **한 스텝에 errand는 최대 하나만 진행됩니다.** 그래서 같은 위치가 연달아 나오는 작업(`352,352`)은 두 스텝에 걸쳐 끝납니다.
 
 ---
 
-## 5. 한 스텝의 갱신 `update(locs, proposal, t)`
+### 2.9 한 스텝의 갱신 `update(locs, proposal, t)`
 
-```python
-def update(self, locs, proposal, t):
-    self.set_assignment(proposal, t)
-    self.check_finished(locs, t)
-    self.reveal(t)
-```
+**상태 변경 · State Changes.** 같은 `TaskManager`에서 배정, 방문 진행, 공개를 차례로 갱신합니다. 배정이 거부돼도 기존 배정으로 진행을 확인하고 공개를 수행합니다. 결과는 관리자 상태에 남기며 반환값은 `None`입니다.
+
+**호출 순서** `set_assignment`에 배정 제안을 전달한 뒤, `check_finished`에서 이동 후 위치를 확인하고, `reveal`로 작업 풀을 채웁니다. 세 메서드에 같은 시각 `t`를 전달합니다.
 
 **입력이 오는 곳** (Stage 6 루프의 한 스텝)
 1. 스케줄러·플래너가 스텝을 **시작할 때**의 상태를 보고 `proposal`과 행동을 정합니다.
@@ -243,7 +209,7 @@ def update(self, locs, proposal, t):
 
 ---
 
-## 6. 예시: `errors_12` 시나리오 결과 (원본 출력)
+## 통합 예시: `errors_12` 시나리오 결과 (원본 출력)
 
 ```
 events          [[1, 11, 0, 1], [3, 11, 0, 2], [12, 5, 5, 1], [12, 7, 6, 1], [13, 7, 6, 2]]
@@ -257,7 +223,7 @@ plannerSchedule 로봇 11: "1:0,3:2,4:-1"
 
 로봇 11을 시간 순서로 따라가면 이렇습니다. 작업 0은 `161,193`(errand 2개)입니다.
 
-| t | 제안 | 검증 (3-2) | 진행 (4) | 남는 기록 |
+| t | 제안 | 검증 (2.4) | 진행 (2.8) | 남는 기록 |
 |---|---|---|---|---|
 | 1 | 0 | 통과 → `current[11] = 0` | 161에 서 있어 바로 진행 | planner `(1, 0)`, actual `(1, 0)`, event `[1, 11, 0, 1]` |
 | 3 | 2 | ③ 작업 0을 시작했는데 2를 제안 | 193 도착 → 작업 0 완료, `current[11] = -1` | planner `(3, 2)`, error `[2, 11, 11, 4, …]`, event `[3, 11, 0, 2]` |
@@ -272,22 +238,24 @@ plannerSchedule 로봇 11: "1:0,3:2,4:-1"
 
 ---
 
-## 7. 채점 (`tests/fixtures/stage5_tasks.json`)
+## 채점 (`tests/fixtures/stage5_tasks.json`)
 
-`python tests/grade.py 5 [-v]`의 채점 항목은 14개입니다. **메서드 하나가 항목 하나**이므로, 통과 개수로 어디까지 구현했는지 바로 알 수 있습니다.
+대응 기능은 F08, F09, F10, F11입니다.
 
-| 항목 | 시나리오 수 | 명세 |
+`python tests/grade.py 5 [-v]`의 채점 항목은 14개입니다. 아래 표에서 메서드별 확인 항목과 통합 실행 항목을 찾을 수 있습니다.
+
+| 항목 | 시나리오 수 | 채점 출력의 기존 번호 → 이 문서의 절 |
 |---|---|---|
-| `[Task]` | 1 | §1-1 |
-| `[생성자]` | 1 | §1-2 |
-| `[reveal]` | 3 | §2 |
-| `[record_proposal]` | 3 | §3-1 |
-| `[find_schedule_error]` | 6 | §3-2 |
-| `[apply_assignment]` | 2 | §3-3 |
-| `[record_actual]` | 1 | §3-4 |
-| `[set_assignment]` | 3 | §3 |
-| `[check_finished]` | 5 | §4 |
-| `[update]` | 1 | §5 |
+| `[Task]` | 1 | §1-1 → §1.2~1.3 |
+| `[생성자]` | 1 | §1-2 → §2.1 |
+| `[reveal]` | 3 | §2 → §2.2 |
+| `[record_proposal]` | 3 | §3-1 → §2.3 |
+| `[find_schedule_error]` | 6 | §3-2 → §2.4 |
+| `[apply_assignment]` | 2 | §3-3 → §2.5 |
+| `[record_actual]` | 1 | §3-4 → §2.6 |
+| `[set_assignment]` | 3 | §3 → §2.7 |
+| `[check_finished]` | 5 | §4 → §2.8 |
+| `[update]` | 1 | §5 → §2.9 |
 | `[trace errors_12]` 스텝별 대조, 최종 결과 | 2 | 전체 |
 | `[trace warehouse_small_20]` 스텝별 대조, 최종 결과 | 2 | 전체 |
 

@@ -4,9 +4,9 @@ from dataclasses import dataclass
 from .grid import Grid
 
 
-def read_agents(path, team_size):
-    """agents 파일에서 앞의 team_size개 시작 위치(선형)를 읽는다.
-    파일에 적힌 로봇 수가 team_size보다 적으면 ValueError."""
+def read_agents(path, num_agents):
+    """agents 파일에서 앞의 num_agents개 시작 위치(선형)를 읽는다.
+    파일에 적힌 로봇 수가 num_agents보다 적으면 ValueError."""
     raise NotImplementedError
 
 
@@ -18,7 +18,7 @@ def read_tasks(path):
 @dataclass
 class Problem:
     grid: Grid
-    team_size: int
+    num_agents: int
     starts: list            # list[int], 로봇별 시작 선형 위치
     task_defs: list         # list[list[int]], 작업별 errand 선형 위치 목록
     num_tasks_reveal: float

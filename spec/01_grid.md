@@ -2,11 +2,25 @@
 
 기능: F01, F02
 
-## 문제
-
 LoRR의 지도는 텍스트 격자입니다. 이 지도를 읽어서 로봇이 다닐 수 있는 칸과 막힌 칸을 구분하세요. 이후 모든 단계는 위치를 **선형 정수 하나**로 다루므로, 행·열과 선형 위치 사이의 변환도 함께 구현합니다.
 
-## 입력 형식
+## 1. `Grid`
+
+**Purpose** 로봇들이 공유하는 지도 한 장을 보관하고, 같은 좌표 규칙으로 통행 가능 여부를 조회합니다.
+
+| Attributes | 타입과 초기값 | 의미 |
+|---|---|---|
+| `rows`, `cols` | 생성자로 받은 두 정수 | 지도의 높이와 너비 |
+| `cells` | 입력 `list[int]`, 길이 `rows * cols` | 행 우선 순서. 0은 통행 가능, 1은 장애물 |
+| `name` | 입력 문자열, 기본값 `""` | 지도 파일 이름 |
+
+### 1.1 `__init__(rows, cols, cells, name="")`
+
+네 입력을 위 속성에 저장합니다. 이후 좌표와 이웃 조회는 이 지도를 공유합니다.
+
+### 1.2 `from_file(path) -> Grid`
+
+지도 파일 경로를 받아 새 `Grid`를 반환하는 클래스 메서드입니다. 파일 이름에서 디렉터리를 제외해 `name`에 넣습니다.
 
 ```
 type octile
@@ -21,26 +35,29 @@ map
 - 5번째 줄부터 `height`개 줄이 지도 행입니다. 각 줄의 앞 `width` 글자를 씁니다.
 - **`@`와 `T`만 장애물**입니다. 나머지 글자(`.`, `E`, `S` 등)는 모두 통행 가능합니다. `E`(배송 지점)와 `S`(서비스 지점) 표시는 시뮬레이션 규칙에 영향을 주지 않습니다.
 
-## 구현할 것
+### 1.3 `in_bounds(loc) -> bool`
 
-```python
-class Grid:
-    rows: int
-    cols: int
-    cells: list[int]   # 길이 rows*cols, 0=통행 가능, 1=장애물
-    name: str          # 파일 이름 (경로 제외)
+선형 위치가 0 이상이고 전체 칸 수보다 작으면 `True`입니다.
 
-    @classmethod
-    def from_file(cls, path) -> "Grid"
-    def to_rc(self, loc) -> tuple[int, int]   # (loc // cols, loc % cols)
-    def to_loc(self, row, col) -> int         # row * cols + col
-    def in_bounds(self, loc) -> bool          # 0 <= loc < rows*cols
-    def is_free(self, loc) -> bool            # 지도 안 + 장애물 아님. 지도 밖이면 False (예외 금지)
-    def num_free(self) -> int
-    def neighbors(self, loc) -> list[int]     # 상하좌우 중 지도 안이고 통행 가능한 칸 (순서 무관)
-```
+### 1.4 `to_rc(loc)`
 
-`neighbors`는 **행·열 기준**으로 이웃을 구해야 합니다. 선형 위치에 ±1을 하는 방식으로 구하면 행 끝에서 다음 행 첫 칸으로 넘어가는 오류가 생깁니다.
+선형 위치를 열 수로 나눈 몫과 나머지를 `(행, 열)`로 반환합니다. 지도 밖이면 `(None, None)`입니다.
+
+### 1.5 `to_loc(row, col)`
+
+지도 안이면 `row * cols + col`, 밖이면 `None`을 반환합니다.
+
+### 1.6 `is_free(loc) -> bool`
+
+지도 안이고 `cells[loc]`가 0일 때만 `True`입니다. 범위를 먼저 확인해야 음수 인덱스가 마지막 칸으로 해석되지 않습니다.
+
+### 1.7 `num_free() -> int`
+
+전체 지도에서 통행 가능한 칸의 수를 반환합니다.
+
+### 1.8 `neighbors(loc) -> list[int]`
+
+상하좌우 후보 중 지도 안의 통행 가능한 칸을 선형 위치 목록으로 반환합니다. 순서는 자유이며 입력 위치가 지도 밖이면 빈 목록입니다. 행·열에서 이웃을 구하면 오른쪽 끝에서 다음 행으로 넘어가는 오류를 피할 수 있습니다.
 
 ## 예시
 

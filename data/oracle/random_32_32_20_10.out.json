@@ -1,7 +1,7 @@
 {
     "actionModel": "MAPF_T",
     "version": "2024 LoRR",
-    "teamSize": 10,
+    "num_agents": 10,
     "numTaskFinished": 39,
     "makespan": 200,
     "numPlannerErrors": 0,

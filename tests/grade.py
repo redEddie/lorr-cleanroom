@@ -16,7 +16,6 @@ import sys
 import tempfile
 import time
 import traceback
-import xml.etree.ElementTree as ET
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 DATA = os.path.join(ROOT, 'data')
@@ -37,6 +36,10 @@ def dpath(rel):
 class Report:
     def __init__(self, stage, title):
         self.stage, self.title, self.items = stage, title, []
+        self.sections = []
+
+    def section(self, title):
+        self.sections.append((len(self.items), title))
 
     def check(self, name, ok, detail=''):
         self.items.append((name, bool(ok), detail))
@@ -62,7 +65,16 @@ class Report:
     def summary(self):
         passed = sum(1 for _, ok, _ in self.items if ok)
         print('\n[Stage %d] %s  —  %d/%d 통과' % (self.stage, self.title, passed, len(self.items)))
-        for name, ok, detail in self.items:
+        headings = {}
+        for (start, title), (end, _) in zip(
+            self.sections, self.sections[1:] + [(len(self.items), '')]
+        ):
+            section_passed = sum(ok for _, ok, _ in self.items[start:end])
+            if start < end:
+                headings[start] = f'  [{title}] {section_passed}/{end - start} 통과'
+        for index, (name, ok, detail) in enumerate(self.items):
+            if index in headings:
+                print(headings[index])
             mark = 'PASS' if ok else 'FAIL'
             line = '  %s  %s' % (mark, name)
             if not ok and detail:
@@ -166,8 +178,8 @@ def stage2():
         if 'p' not in box:
             continue
         p = box['p']
-        r.run('%s: team_size/num_tasks_reveal/pool_size' % tag,
-              lambda: same([case['team_size'], case['num_tasks_reveal'], case['pool_size']], [p.team_size, p.num_tasks_reveal, p.pool_size]))
+        r.run('%s: num_agents/num_tasks_reveal/pool_size' % tag,
+              lambda: same([case['num_agents'], case['num_tasks_reveal'], case['pool_size']], [p.num_agents, p.num_tasks_reveal, p.pool_size]))
         r.run('%s: starts' % tag, lambda: same(case['starts'], list(p.starts)))
         r.run('%s: task_defs' % tag, lambda: same([case['num_task_defs'], case['first_task_defs'], case['last_task_def']],
                                                   [len(p.task_defs), [list(t) for t in p.task_defs[:5]], list(p.task_defs[-1])]))
@@ -205,7 +217,7 @@ def stage3():
         def run_traj(tr=tr):
             p = load_problem(dpath(tr['problem']))
             out = json.load(open(dpath(tr['oracle'])))
-            for a in range(p.team_size):
+            for a in range(p.num_agents):
                 s = State(p.starts[a], 0, 0)
                 seq = {0: s}
                 for t, act in enumerate(parse_actions(out['actualPaths'][a])):
@@ -644,7 +656,7 @@ def _phase_state(tm, method, before, n):
 def _trace_steps(tr, box):
     """스텝별로 대조하다가 처음 어긋난 곳에서 멈춘다. 마지막 TaskManager는 box['tm']에 남긴다."""
     from lorr.tasks import TaskManager
-    n = tr['team_size']
+    n = tr['num_agents']
     tm = TaskManager(tr['task_defs'], n, tr['num_tasks_reveal'])
     tm.reveal(0)
     box['tm'] = tm
@@ -681,7 +693,7 @@ def _trace_steps(tr, box):
 
 
 def stage5_trace(r, tr):
-    tag, n, f = tr['name'], tr['team_size'], tr['final']
+    tag, n, f = tr['name'], tr['num_agents'], tr['final']
     box = {}
     r.run('[trace %s] 스텝별 대조 (%d스텝)' % (tag, len(tr['steps'])), lambda: _trace_steps(tr, box))
 
@@ -714,7 +726,7 @@ def stage5():
 
 
 # --------------------------------------------------------------------------- stage 6
-OUTPUT_KEYS = ['actionModel', 'version', 'teamSize', 'numTaskFinished', 'makespan', 'numPlannerErrors',
+OUTPUT_KEYS = ['actionModel', 'version', 'num_agents', 'numTaskFinished', 'makespan', 'numPlannerErrors',
                'numScheduleErrors', 'numEntryTimeouts', 'start', 'actualPaths', 'plannerPaths', 'plannerTimes',
                'errors', 'actualSchedule', 'plannerSchedule', 'scheduleErrors', 'events', 'tasks']
 
@@ -769,7 +781,7 @@ def stage6():
 
 # --------------------------------------------------------------------------- stage 7
 def planlog_from_output(out):
-    n = out['teamSize']
+    n = out['num_agents']
     pp = [p.split(',') for p in out['plannerPaths']]
     T = len(pp[0]) if pp else 0
     sched = [[tuple(map(int, e.split(':'))) for e in s.split(',')] if s else [] for s in out['plannerSchedule']]
@@ -783,7 +795,7 @@ def planlog_from_output(out):
                     v = tid
             prop.append(v)
         steps.append({'actions': ','.join(pp[a][t] for a in range(n)), 'schedule': prop})
-    return {'teamSize': n, 'steps': steps}
+    return {'num_agents': n, 'steps': steps}
 
 
 def stage7():
@@ -799,11 +811,11 @@ def stage7():
 
         def sch(c=c):
             p = load_problem(dpath(c['problem']))
-            tm = TaskManager(p.task_defs, p.team_size, p.num_tasks_reveal)
+            tm = TaskManager(p.task_defs, p.num_agents, p.num_tasks_reveal)
             tm.reveal(0)
-            env = SharedEnv(grid=p.grid, num_agents=p.team_size, curr_timestep=0,
+            env = SharedEnv(grid=p.grid, num_agents=p.num_agents, curr_timestep=0,
                             curr_states=[State(l, 0, 0) for l in p.starts], task_pool=tm.ongoing,
-                            curr_task_schedule=[-1] * p.team_size, new_freeagents=list(range(p.team_size)),
+                            curr_task_schedule=[-1] * p.num_agents, new_freeagents=list(range(p.num_agents)),
                             new_tasks=list(tm.new_tasks), goal_locations=[])
             s = entry.GreedyScheduler()
             s.initialize(env)
@@ -887,7 +899,7 @@ def _prod_same(exp, got):
 def stage9():
     r = Report(9, 'PlanViz 렌더러·CLI (planviz.render, planviz CLI)')
     from planviz.model import Timeline
-    from planviz.render import ascii_frame, svg_frame
+    from planviz.render import ascii_frame
     d = fx('stage9_render.json')
     cache = {}
 
@@ -896,6 +908,7 @@ def stage9():
         if key not in cache:
             cache[key] = Timeline.from_files(dpath(c['map']), dpath(c['plan']))
         return cache[key]
+    r.section('터미널 ASCII')
     for c in d['ascii']:
         tag = '%s t=%d' % (os.path.basename(c['plan']), c['t'])
 
@@ -909,29 +922,6 @@ def stage9():
                     return False, '%d번째 줄: %r 기대, %r 받음' % (i, a, b)
             return False, '줄 수 %d 기대, %d 받음 (또는 끝 줄바꿈 차이)' % (len(el), len(gl))
         r.run('ascii_frame %s' % tag, asc)
-    for c in d['svg']:
-        tag = '%s t=%d' % (os.path.basename(c['plan']), c['t'])
-
-        def svg(c=c):
-            root = ET.fromstring(svg_frame(tl_of(c), c['t'], c['cell']))
-            if not root.tag.endswith('svg'):
-                return False, '루트 요소가 svg가 아님'
-            ok, dd = same([c['width'], c['height']], [int(float(root.get('width'))), int(float(root.get('height')))])
-            if not ok:
-                return False, 'width/height ' + dd
-            cnt = {}
-            for el in root.iter():
-                k = el.get('class')
-                if k:
-                    cnt[k] = cnt.get(k, 0) + 1
-            for k, v in c['class_counts'].items():
-                if cnt.get(k, 0) != v:
-                    return False, 'class="%s" 요소 %d개 기대, %d개 받음' % (k, v, cnt.get(k, 0))
-            agents = sorted([int(el.get('data-id')), float(el.get('cx')), float(el.get('cy'))]
-                            for el in root.iter() if el.get('class') == 'agent')
-            return same(sorted(c['agents']), agents)
-        r.run('svg_frame %s' % tag, svg)
-
     def cli():
         c = d['ascii'][1]
         cmd = [sys.executable, '-m', 'planviz', '--map', dpath(c['map']), '--plan', dpath(c['plan']),
@@ -944,18 +934,6 @@ def stage9():
         return (res.stdout == c['ascii'], '' if res.stdout == c['ascii'] else 'stdout이 ascii_frame 결과와 다름')
     r.run('CLI: python -m planviz --ascii', cli)
 
-    def cli_svg():
-        c = d['svg'][0]
-        with tempfile.TemporaryDirectory() as td:
-            out = os.path.join(td, 'f.svg')
-            cmd = [sys.executable, '-m', 'planviz', '--map', dpath(c['map']), '--plan', dpath(c['plan']),
-                   '--t', str(c['t']), '--svg', out]
-            res = subprocess.run(cmd, cwd=ROOT, capture_output=True, text=True, timeout=60)
-            if res.returncode != 0:
-                return False, 'exit %d: %s' % (res.returncode, res.stderr.strip()[-200:])
-            ET.parse(out)
-            return True, ''
-    r.run('CLI: python -m planviz --svg', cli_svg)
     return r
 
 

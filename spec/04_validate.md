@@ -2,37 +2,33 @@
 
 기능: F07
 
-## 문제
-
 매 타임스텝 시스템은 모든 로봇의 행동을 **한꺼번에** 받습니다. 이 공동 행동이 유효한지 검사하세요. 원본 시뮬레이터는 **처음 발견한 오류 하나만** 기록하고, 그 스텝에서는 모든 로봇을 대기시킵니다. 어떤 오류를 먼저 발견하는지, 오류에 어느 로봇 번호를 적는지까지 원본과 같아야 합니다.
 
-## 구현할 것
+## 1. `validate(grid, prev_states, actions) -> list | None`
 
-```python
-def validate(grid, prev_states: list[State], actions: list[str]) -> list | None
-```
+**Parameters** `grid`는 지도, `prev_states`와 `actions`는 각각 같은 로봇 번호 순서로 나열된 이동 전 상태와 제안 행동입니다.
 
 유효하면 `None`, 아니면 `[agent1, agent2, timestep, description]`을 돌려줍니다. 이 형식은 출력 JSON의 `errors` 원소 형식과 같습니다.
 
-## 검사 규칙 (이 순서 그대로)
+검증기는 이 값들로 다음 상태 후보를 계산하며, 지도·현재 상태·제안 행동을 그대로 둡니다. 실패한 스텝의 오류를 기록하고 전원을 대기시키는 책임은 Stage 6 호출자에게 있습니다.
+
+### 검사 규칙 (이 순서 그대로)
 
 1. **크기 검사**: `len(actions) != len(prev_states)`이면 즉시 `[-1, -1, prev_states[0].t + 1, "incorrect vector size"]`.
-2. 모든 로봇의 다음 상태 `next[i] = step(grid, prev[i], actions[i])`를 계산합니다.
-3. 빈 사전 두 개를 준비합니다. `occupied`는 다음 위치 → 로봇 번호, `reversed_edge`는 (다음 위치, 이전 위치) → 로봇 번호입니다.
-4. 로봇 번호 `i = 0, 1, 2, …` 순서로 아래를 검사합니다. 처음 걸리는 규칙의 오류를 **바로 돌려줍니다**.
+2. Stage 3의 `step`으로 로봇별 다음 상태 후보를 구합니다. 아래 표의 `next[i]`는 로봇 `i`의 후보입니다.
+3. 로봇 번호 순서로 아래 규칙을 확인하고 첫 오류를 반환합니다. 충돌은 앞서 검사를 통과한 로봇들의 출발 칸과 도착 칸을 기준으로 판정합니다.
 
    | 순서 | 조건 | 돌려줄 값 |
    |---|---|---|
    | a | `next[i].loc`가 지도 밖 (`< 0` 또는 `>= rows*cols`) | `[i, -1, next[i].t, "unallowed move"]` |
    | b | 이전 위치와 다음 위치의 **행·열 맨해튼 거리 > 1** (행 넘김) | `[i, -1, next[i].t, "unallowed move"]` |
    | c | `next[i].loc`가 장애물 | `[i, -1, next[i].t, "unallowed move"]` |
-   | d | `next[i].loc`가 이미 `occupied`에 있음 (먼저 처리된 로봇 j의 다음 위치) | `[i, j, next[i].t, "vertex conflict"]` |
-   | e | `(prev[i].loc, next[i].loc)`가 `reversed_edge`에 있음 (로봇 j와 자리 맞바꿈) | `[i, j, next[i].t, "edge conflict"]` |
-   | f | (통과) `occupied[next[i].loc] = i`, `reversed_edge[(next[i].loc, prev[i].loc)] = i` 기록 | — |
+   | d | 앞서 검사한 로봇 j와 도착 칸이 같음 | `[i, j, next[i].t, "vertex conflict"]` |
+   | e | 앞서 검사한 로봇 j와 출발 칸과 도착 칸을 맞바꿈 | `[i, j, next[i].t, "edge conflict"]` |
 
-5. 끝까지 오류가 없으면 `None`.
+4. 모든 로봇이 통과하면 `None`을 반환합니다.
 
-## 꼭 알아둘 성질
+### 꼭 알아둘 성질
 
 - **대기·회전하는 로봇도 자기 칸을 차지합니다.** 다른 로봇이 그 칸으로 들어오면 정점 충돌입니다.
 - 오류의 첫 번째 로봇은 **나중에 검사된(번호가 큰) 로봇**입니다. 0번이 1번 칸으로 전진하고 1번이 대기하면 `[1, 0, …]`입니다. 0번이 대기하고 1번이 0번 칸으로 들어와도 `[1, 0, …]`입니다.
@@ -40,7 +36,7 @@ def validate(grid, prev_states: list[State], actions: list[str]) -> list | None
 - 행 끝에서 동쪽으로 전진하면 선형 위치로는 1 차이지만, 행·열로는 거리가 1보다 큽니다(규칙 b).
 - 타임스텝 값은 **다음 시각**(`prev.t + 1`)입니다.
 
-## 예시 (`errors_12` 시나리오, `data/problems/errors_12.json`)
+### 예시 (`errors_12` 시나리오, `data/problems/errors_12.json`)
 
 | 스텝 | 상황 | 기대값 |
 |---|---|---|

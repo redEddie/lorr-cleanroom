@@ -7,8 +7,8 @@
 | 지도 `.map` (Stage 1) | `data/problems/maps/` | 헤더 4줄(`type`, `height H`, `width W`, `map`) + H행. `@`, `T`만 장애물 |
 | 로봇 `.agents` (Stage 2) | `data/problems/agents/` | `#` 주석, 로봇 수 N, N줄의 선형 시작 위치 |
 | 작업 `.tasks` (Stage 2) | `data/problems/tasks/` | `#` 주석, 작업 정의 수 M, M줄의 `loc,loc,…` |
-| 문제 `.json` (Stage 2) | `data/problems/` | `mapFile`, `agentFile`, `taskFile`(JSON 위치 기준 상대 경로), `teamSize`, `numTasksReveal` |
-| plan log `.plan.json` (Stage 6) | `data/planlogs/` | `{"teamSize": n, "steps": [{"actions": "F,W,…", "schedule": [..] 또는 null}, …]}` |
+| 문제 `.json` (Stage 2) | `data/problems/` | `mapFile`, `agentFile`, `taskFile`(JSON 위치 기준 상대 경로), `num_agents`, `numTasksReveal` |
+| plan log `.plan.json` (Stage 6) | `data/planlogs/` | `{"num_agents": n, "steps": [{"actions": "F,W,…", "schedule": [..] 또는 null}, …]}` |
 | 출력 `.out.json` (Stage 6) | `data/oracle/` | 18개 키, 고정 순서 (Stage 6 §3) |
 
 ## 좌표·방향 규칙 한눈에 보기
